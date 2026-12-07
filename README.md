@@ -1,6 +1,6 @@
 # OmniAgent
 
-One repo, three products, one shared Convex backend. MIT licensed.
+One repo, three products, one shared Convex backend. Licensed under the [GNU Affero General Public License v3.0](LICENSE).
 
 | Product | What it is | Intended shells |
 |---------|------------|-----------------|
@@ -51,7 +51,7 @@ Intended: `apps/spice-web`, `apps/spice-mobile`, `apps/work-web`, `apps/work-mob
 - **Secrets never commit.** Names only in docs and `.env.example`.
 - **No `agent:ready`** on Week-0 tickets. Amit flips that label at Gate 1.
 - **PRs merge into `integration` only under rule 1.4** (all required checks green, no conflicts, inside the ticket MUTATES / SCOPE file list; the orchestrator or tester worker clicks merge). Amit merges `integration` → `master`.
-- **MIT.** Do not add AGPL as a direct dependency.
+- **Dependency licensing: MIT.** Do not add AGPL as a direct dependency.
 
 ## Day-to-day (template apps, until the graft)
 
