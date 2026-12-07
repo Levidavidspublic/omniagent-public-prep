@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "web/O-59-checkout-failed.html",
+  "entry": "web/O-59-checkout-failed.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-09T14:37:28.061Z",
+  "updatedAt": "2026-11-09T14:37:28.061Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

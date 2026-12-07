@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "web/O-36-drama-new.html",
+  "entry": "web/O-36-drama-new.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-09T14:37:28.042Z",
+  "updatedAt": "2026-11-09T14:37:28.042Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

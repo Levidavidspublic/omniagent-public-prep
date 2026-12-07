@@ -1,0 +1,59 @@
+name: Graphify
+
+# Rebuild the local code graph on every push to integration.
+# Not a required check. Do not add this job to the integration ruleset.
+# Local AST only: graphifyy 0.9.74, `graphify extract . --code-only`. No API key, no secrets.
+# The integration ruleset requires a pull request, so this job uploads an artifact
+# and does not push a commit back.
+
+# Phase 06 Step 3 (2026-10-03): output = Actions artifact, not a Factory App PR into docs/graph/,
+# because the Factory App doesn't exist yet. No pause check on purpose: read-only output.
+on:
+  push:
+    branches: [integration]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: graphify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rebuild-graph:
+    name: Rebuild graph
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 1
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+
+      - name: Install graphifyy 0.9.74
+        run: uv tool install "graphifyy==0.9.74"
+
+      - name: Put the graphify command on PATH
+        run: echo "$(uv tool dir --bin)" >> "$GITHUB_PATH"
+
+      - name: Extract code graph (local AST, no API key)
+        env:
+          GRAPHIFY_QUERY_LOG_DISABLE: "1"
+        run: |
+          set -euo pipefail
+          unset ANTHROPIC_API_KEY ANTHROPIC_BASE_URL GEMINI_API_KEY GOOGLE_API_KEY \
+            OPENAI_API_KEY OPENAI_BASE_URL OPENAI_MODEL DEEPSEEK_API_KEY MOONSHOT_API_KEY \
+            AZURE_OPENAI_API_KEY AZURE_OPENAI_ENDPOINT GRAPHIFY_API_KEY
+          graphify extract . --code-only
+
+      - name: Upload graph artifact
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: graphify-code-graph
+          path: graphify-out/graph.json
+          retention-days: 14
+          if-no-files-found: error

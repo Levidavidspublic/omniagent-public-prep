@@ -1,0 +1,1514 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "omniagent-noir-design-schema",
+  "version": "1.1.0",
+  "date": "2026-11-08",
+  "sources": {
+    "design": "open-design/omniagent-noir/DESIGN.md",
+    "tokens": "open-design/omniagent-noir/tokens.css",
+    "rules": "RULES.md",
+    "prd": "PRD-OMNIAGENT-UI-2026-11-08.md",
+    "reference": "reference/omniagent-coming-soon-reference-v6.html",
+    "verify": "VERIFY-POLISH.md"
+  },
+  "tokens": {
+    "--bg": "#fbfaf7",
+    "--surface": "#ffffff",
+    "--surface-warm": "#f2efe8",
+    "--fg": "#111111",
+    "--fg-2": "#2b2b2b",
+    "--muted": "#4a4a4a",
+    "--meta": "#6b6b6b",
+    "--border": "rgba(17, 17, 17, 0.14)",
+    "--border-soft": "rgba(17, 17, 17, 0.08)",
+    "--accent": "#a3445f",
+    "--accent-on": "#ffffff",
+    "--accent-hover": "color-mix(in oklab, var(--accent), black 8%)",
+    "--accent-active": "color-mix(in oklab, var(--accent), black 14%)",
+    "--success": "#2f7d4f",
+    "--warn": "#b7791f",
+    "--danger": "#b42318",
+    "--font-display": "\"Instrument Serif\", \"Frank Ruhl Libre\", Georgia, \"Times New Roman\", serif",
+    "--font-body": "\"IBM Plex Sans Hebrew\", \"IBM Plex Sans\", system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+    "--font-mono": "\"IBM Plex Mono\", ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Monaco, Consolas, monospace",
+    "--text-xs": "12px",
+    "--text-sm": "14px",
+    "--text-base": "17px",
+    "--text-lg": "20px",
+    "--text-xl": "26px",
+    "--text-2xl": "44px",
+    "--text-3xl": "64px",
+    "--text-4xl": "92px",
+    "--leading-body": "1.6",
+    "--leading-tight": "0.95",
+    "--tracking-display": "-0.015em",
+    "--space-1": "4px",
+    "--space-2": "8px",
+    "--space-3": "12px",
+    "--space-4": "16px",
+    "--space-5": "20px",
+    "--space-6": "24px",
+    "--space-8": "32px",
+    "--space-12": "48px",
+    "--section-y-desktop": "72px",
+    "--section-y-tablet": "56px",
+    "--section-y-phone": "48px",
+    "--radius-sm": "4px",
+    "--radius-md": "12px",
+    "--radius-lg": "20px",
+    "--radius-pill": "9999px",
+    "--elev-flat": "none",
+    "--elev-ring": "0 0 0 1px var(--border)",
+    "--elev-raised": "inset 0 1px 0 #ffffff, 0 1px 0 rgba(0, 0, 0, 0.04), 0 22px 50px rgba(17, 17, 17, 0.12)",
+    "--focus-ring": "0 0 0 2px var(--bg), 0 0 0 4px var(--accent)",
+    "--motion-fast": "180ms",
+    "--motion-base": "320ms",
+    "--ease-standard": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "--container-max": "1240px",
+    "--container-gutter-desktop": "40px",
+    "--container-gutter-tablet": "24px",
+    "--container-gutter-phone": "20px"
+  },
+  "pageExtras": {
+    "--ease-slink": "see DESIGN.md §12",
+    "--reveal-duration": "1000ms",
+    "--rose-tint": "see DESIGN.md §12",
+    "--canvas": "SVG turbulence texture, baseFrequency .55 .07",
+    "--noise": "film grain"
+  },
+  "beta": {
+    "signup": "free, approved by hand",
+    "freeSeats": 30,
+    "freeSeatPlan": "full plan, $200 or $500 level",
+    "skipTheLine": {
+      "price": "$1",
+      "days": 10,
+      "usage": "$50 plan",
+      "approvalNeeded": false
+    },
+    "upgradeDuringTrial": "full plan usage immediately",
+    "unusedTrialOnUpgrade": "UNKNOWN",
+    "payments": "crypto now, cards soon"
+  },
+  "buildOutput": {
+    "format": "plain HTML + CSS + vanilla JS, no framework (converted to TypeScript/React later)",
+    "files": "screens/S##-slug.html, css/tokens.css (as given), css/components.css, css/screens.css, js/motion.js, js/app.js, assets/",
+    "attributes": {
+      "screen": "data-screen=\"S##\" on <main>",
+      "component": "data-component=\"<schema component name>\" on each component root",
+      "state": "data-state=\"<state>\" on state containers; ?state=<name> shows that state"
+    },
+    "language": "?lang=he sets lang=he, dir=rtl and swaps text; a [data-lang-toggle] button does the same",
+    "assets": "relative paths, no data URIs",
+    "verify": "verify/verify-polish.mjs + VERIFY-POLISH.md"
+  },
+  "rules": {
+    "accentMaxPerScreen": 2,
+    "paintingsBlackAndWhiteOnly": true,
+    "charactersAdultAndOriginal": true,
+    "reducedMotionDisablesAll": true,
+    "rtlViaLogicalProperties": true,
+    "minContrast": "WCAG AA 4.5:1 body"
+  },
+  "motion": {
+    "ease": "cubic-bezier(0.16,1,0.3,1)",
+    "reveal": "fade + rise in, fade back out, staggered",
+    "plate": "clip-path wipe on img, then slow Ken Burns",
+    "buttons": "magnetic + light sweep",
+    "quote": "word-by-word light-up on scroll",
+    "texture": "film grain + canvas",
+    "parallax": "mouse parallax on hero layers"
+  },
+  "components": {
+    "button": {
+      "anatomy": [
+        "label",
+        "optional icon"
+      ],
+      "states": [
+        "default",
+        "hover (magnetic + light sweep)",
+        "active",
+        "focus",
+        "disabled",
+        "loading"
+      ],
+      "tokens": [
+        "--fg",
+        "--bg",
+        "--radius-pill",
+        "--focus-ring",
+        "--motion-fast",
+        "--ease-standard"
+      ],
+      "notes": "primary = ink pill, secondary = outline pill"
+    },
+    "glass-card": {
+      "anatomy": [
+        "frosted surface",
+        "hairline border",
+        "content"
+      ],
+      "states": [
+        "default",
+        "focus-within"
+      ],
+      "tokens": [
+        "--surface",
+        "--border",
+        "--radius-lg",
+        "--elev-raised"
+      ],
+      "notes": "backdrop-filter blur; solid fallback without support"
+    },
+    "plate": {
+      "anatomy": [
+        "frame",
+        "painting",
+        "canvas texture",
+        "Fig. N caption"
+      ],
+      "states": [
+        "hidden",
+        "revealing (wipe)",
+        "shown (slow zoom)",
+        "reduced-motion"
+      ],
+      "tokens": [
+        "--border",
+        "--meta",
+        "--text-xs",
+        "--ease-standard"
+      ],
+      "notes": "black-and-white oil painting, alt text required"
+    },
+    "masthead": {
+      "anatomy": [
+        "top line",
+        "wordmark + fedora mark",
+        "double rule",
+        "nav row"
+      ],
+      "states": [
+        "default",
+        "scrolled",
+        "phone-menu"
+      ],
+      "tokens": [
+        "--font-display",
+        "--fg",
+        "--border"
+      ]
+    },
+    "section-head": {
+      "anatomy": [
+        "kicker No. N",
+        "display title",
+        "rule"
+      ],
+      "states": [
+        "hidden",
+        "revealed"
+      ],
+      "tokens": [
+        "--font-display",
+        "--text-3xl",
+        "--meta"
+      ]
+    },
+    "input": {
+      "anatomy": [
+        "label",
+        "field",
+        "hint/error"
+      ],
+      "states": [
+        "default",
+        "focus",
+        "invalid",
+        "disabled"
+      ],
+      "tokens": [
+        "--surface",
+        "--border",
+        "--focus-ring",
+        "--danger"
+      ]
+    },
+    "checkbox": {
+      "anatomy": [
+        "box",
+        "label with links"
+      ],
+      "states": [
+        "unchecked",
+        "checked",
+        "focus",
+        "invalid"
+      ],
+      "tokens": [
+        "--fg",
+        "--focus-ring"
+      ]
+    },
+    "mode-toggle": {
+      "anatomy": [
+        "Regular",
+        "Uncensored"
+      ],
+      "states": [
+        "regular",
+        "uncensored",
+        "focus"
+      ],
+      "tokens": [
+        "--fg",
+        "--accent",
+        "--radius-pill"
+      ],
+      "notes": "Uncensored uses the rose accent (counts toward the 2-per-screen limit)"
+    },
+    "model-picker": {
+      "anatomy": [
+        "current model",
+        "open-weights tag",
+        "list"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "focus"
+      ],
+      "tokens": [
+        "--surface",
+        "--border",
+        "--text-sm"
+      ]
+    },
+    "message-bubble": {
+      "anatomy": [
+        "role",
+        "body",
+        "meta"
+      ],
+      "states": [
+        "user",
+        "assistant",
+        "streaming",
+        "uncensored (rose border)",
+        "blocked"
+      ],
+      "tokens": [
+        "--surface",
+        "--fg",
+        "--accent",
+        "--radius-md"
+      ]
+    },
+    "citation-card": {
+      "anatomy": [
+        "source title",
+        "quoted line",
+        "link"
+      ],
+      "states": [
+        "default",
+        "hover"
+      ],
+      "tokens": [
+        "--surface-warm",
+        "--border-soft",
+        "--text-sm"
+      ]
+    },
+    "answer-trio": {
+      "anatomy": [
+        "ChatGPT column",
+        "stock model column",
+        "OmniAgent column",
+        "illustrative label",
+        "verify note"
+      ],
+      "states": [
+        "default",
+        "filtered"
+      ],
+      "tokens": [
+        "--surface",
+        "--border",
+        "--meta"
+      ],
+      "notes": "competitor replies are illustrative until verified"
+    },
+    "persona-card": {
+      "anatomy": [
+        "portrait plate",
+        "name",
+        "one-liner",
+        "action"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "locked (adult, unverified)"
+      ],
+      "tokens": [
+        "--surface",
+        "--radius-lg",
+        "--font-display"
+      ]
+    },
+    "compare-table": {
+      "anatomy": [
+        "header row",
+        "feature rows",
+        "footnote"
+      ],
+      "states": [
+        "default",
+        "phone (scroll)"
+      ],
+      "tokens": [
+        "--border",
+        "--font-display",
+        "--text-sm"
+      ]
+    },
+    "faq-item": {
+      "anatomy": [
+        "question",
+        "answer"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "focus"
+      ],
+      "tokens": [
+        "--border",
+        "--font-display"
+      ]
+    },
+    "quote-band": {
+      "anatomy": [
+        "painting bg",
+        "quote words"
+      ],
+      "states": [
+        "dim",
+        "words lit on scroll",
+        "reduced-motion (all lit)"
+      ],
+      "tokens": [
+        "--font-display",
+        "--text-4xl"
+      ]
+    },
+    "sidebar": {
+      "anatomy": [
+        "wordmark",
+        "New case",
+        "history",
+        "nav",
+        "plan pill",
+        "turns meter"
+      ],
+      "states": [
+        "desktop",
+        "phone-sheet"
+      ],
+      "tokens": [
+        "--surface-warm",
+        "--border"
+      ]
+    },
+    "composer": {
+      "anatomy": [
+        "textarea",
+        "mode chips",
+        "send"
+      ],
+      "states": [
+        "empty",
+        "typing",
+        "locked (streaming)",
+        "disabled (offline)"
+      ],
+      "tokens": [
+        "--surface",
+        "--border",
+        "--focus-ring"
+      ]
+    },
+    "alert": {
+      "anatomy": [
+        "icon",
+        "text",
+        "action"
+      ],
+      "states": [
+        "info",
+        "success",
+        "warn",
+        "danger"
+      ],
+      "tokens": [
+        "--success",
+        "--warn",
+        "--danger"
+      ],
+      "notes": "never colour alone"
+    },
+    "toast": {
+      "anatomy": [
+        "text"
+      ],
+      "states": [
+        "shown",
+        "hidden"
+      ],
+      "tokens": [
+        "--fg",
+        "--bg",
+        "--motion-base"
+      ]
+    },
+    "dialog": {
+      "anatomy": [
+        "title",
+        "body",
+        "actions"
+      ],
+      "states": [
+        "open",
+        "closing"
+      ],
+      "tokens": [
+        "--surface",
+        "--radius-lg",
+        "--elev-raised"
+      ],
+      "notes": "destructive confirm asks once in words"
+    },
+    "sheet": {
+      "anatomy": [
+        "panel",
+        "handle"
+      ],
+      "states": [
+        "open",
+        "closed"
+      ],
+      "tokens": [
+        "--surface",
+        "--elev-raised"
+      ]
+    },
+    "stepper": {
+      "anatomy": [
+        "steps",
+        "progress dots"
+      ],
+      "states": [
+        "step-n",
+        "done"
+      ],
+      "tokens": [
+        "--fg",
+        "--meta"
+      ]
+    },
+    "plan-card": {
+      "anatomy": [
+        "name",
+        "price",
+        "inclusions",
+        "button"
+      ],
+      "states": [
+        "default",
+        "current",
+        "placeholder (OPEN)"
+      ],
+      "tokens": [
+        "--surface",
+        "--radius-lg"
+      ]
+    },
+    "table": {
+      "anatomy": [
+        "header",
+        "rows"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "loading"
+      ],
+      "tokens": [
+        "--border-soft",
+        "--font-display"
+      ]
+    },
+    "skeleton": {
+      "anatomy": [
+        "lines"
+      ],
+      "states": [
+        "loading"
+      ],
+      "tokens": [
+        "--border-soft"
+      ]
+    },
+    "language-switch": {
+      "anatomy": [
+        "EN",
+        "HE"
+      ],
+      "states": [
+        "en (ltr)",
+        "he (rtl)"
+      ],
+      "tokens": [
+        "--text-sm"
+      ],
+      "notes": "flips dir attribute"
+    },
+    "answer-card": {
+      "anatomy": [
+        "model name",
+        "answer",
+        "rank"
+      ],
+      "states": [
+        "answering",
+        "done"
+      ],
+      "tokens": [
+        "--surface",
+        "--border"
+      ]
+    },
+    "app-window-mock": {
+      "anatomy": [
+        "title bar",
+        "personas",
+        "model picker",
+        "mode toggle",
+        "typed chat"
+      ],
+      "states": [
+        "regular",
+        "uncensored",
+        "typing"
+      ],
+      "tokens": [
+        "--surface",
+        "--radius-lg",
+        "--elev-raised"
+      ]
+    },
+    "badge": {
+      "anatomy": [
+        "text"
+      ],
+      "states": [
+        "neutral",
+        "success",
+        "warn",
+        "danger"
+      ],
+      "tokens": [
+        "--text-xs",
+        "--radius-pill"
+      ]
+    },
+    "chip": {
+      "anatomy": [
+        "icon",
+        "text"
+      ],
+      "states": [
+        "default",
+        "floating (parallax)"
+      ],
+      "tokens": [
+        "--surface",
+        "--border",
+        "--radius-pill"
+      ]
+    },
+    "code-block": {
+      "anatomy": [
+        "code",
+        "copy button"
+      ],
+      "states": [
+        "default",
+        "copied"
+      ],
+      "tokens": [
+        "--font-mono",
+        "--surface-warm"
+      ]
+    },
+    "code-editor": {
+      "anatomy": [
+        "gutter",
+        "text area",
+        "char count"
+      ],
+      "states": [
+        "view",
+        "editing",
+        "invalid"
+      ],
+      "tokens": [
+        "--font-mono",
+        "--surface",
+        "--focus-ring"
+      ]
+    },
+    "filter": {
+      "anatomy": [
+        "label",
+        "options"
+      ],
+      "states": [
+        "default",
+        "active"
+      ],
+      "tokens": [
+        "--border",
+        "--radius-pill"
+      ]
+    },
+    "history-list": {
+      "anatomy": [
+        "day group",
+        "chat rows"
+      ],
+      "states": [
+        "default",
+        "active row",
+        "empty"
+      ],
+      "tokens": [
+        "--meta",
+        "--text-sm"
+      ]
+    },
+    "image-frame": {
+      "anatomy": [
+        "image",
+        "caption",
+        "safety note"
+      ],
+      "states": [
+        "loading",
+        "shown",
+        "blocked"
+      ],
+      "tokens": [
+        "--border",
+        "--meta"
+      ]
+    },
+    "link": {
+      "anatomy": [
+        "text"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "visited"
+      ],
+      "tokens": [
+        "--fg",
+        "--focus-ring"
+      ],
+      "notes": "underlined, never colour alone"
+    },
+    "memory-card": {
+      "anatomy": [
+        "fact",
+        "date",
+        "Forget"
+      ],
+      "states": [
+        "default",
+        "forgetting"
+      ],
+      "tokens": [
+        "--surface",
+        "--border-soft"
+      ]
+    },
+    "pill": {
+      "anatomy": [
+        "text"
+      ],
+      "states": [
+        "default",
+        "selected"
+      ],
+      "tokens": [
+        "--radius-pill",
+        "--border"
+      ]
+    },
+    "plan-pill": {
+      "anatomy": [
+        "plan name",
+        "price"
+      ],
+      "states": [
+        "trial",
+        "paid",
+        "granted"
+      ],
+      "tokens": [
+        "--radius-pill",
+        "--text-xs"
+      ]
+    },
+    "progress-dots": {
+      "anatomy": [
+        "dots"
+      ],
+      "states": [
+        "current",
+        "done",
+        "todo"
+      ],
+      "tokens": [
+        "--fg",
+        "--border"
+      ]
+    },
+    "radio-group": {
+      "anatomy": [
+        "legend",
+        "options"
+      ],
+      "states": [
+        "default",
+        "selected",
+        "invalid"
+      ],
+      "tokens": [
+        "--fg",
+        "--focus-ring"
+      ]
+    },
+    "rank-badge": {
+      "anatomy": [
+        "rank number"
+      ],
+      "states": [
+        "1",
+        "2",
+        "3"
+      ],
+      "tokens": [
+        "--font-display",
+        "--text-xs"
+      ]
+    },
+    "select": {
+      "anatomy": [
+        "label",
+        "field",
+        "options"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "focus"
+      ],
+      "tokens": [
+        "--surface",
+        "--border",
+        "--focus-ring"
+      ]
+    },
+    "signup-form": {
+      "anatomy": [
+        "email input",
+        "button",
+        "small print"
+      ],
+      "states": [
+        "empty",
+        "sending",
+        "sent",
+        "invalid",
+        "beta-full"
+      ],
+      "tokens": [
+        "--surface",
+        "--border",
+        "--focus-ring"
+      ]
+    },
+    "timeline": {
+      "anatomy": [
+        "steps",
+        "status"
+      ],
+      "states": [
+        "running",
+        "done",
+        "failed"
+      ],
+      "tokens": [
+        "--fg",
+        "--meta",
+        "--border"
+      ]
+    },
+    "toggle": {
+      "anatomy": [
+        "track",
+        "thumb",
+        "label"
+      ],
+      "states": [
+        "off",
+        "on",
+        "focus",
+        "disabled"
+      ],
+      "tokens": [
+        "--fg",
+        "--focus-ring"
+      ]
+    },
+    "turns-meter": {
+      "anatomy": [
+        "used / cap",
+        "bar"
+      ],
+      "states": [
+        "ok",
+        "near-cap",
+        "capped"
+      ],
+      "tokens": [
+        "--fg",
+        "--warn"
+      ],
+      "notes": "cap value UNKNOWN"
+    },
+    "waveform": {
+      "anatomy": [
+        "ink line"
+      ],
+      "states": [
+        "idle",
+        "listening",
+        "speaking"
+      ],
+      "tokens": [
+        "--fg"
+      ],
+      "notes": "static line under reduced motion"
+    }
+  },
+  "screens": [
+    {
+      "id": "S01",
+      "route": "/",
+      "name": "Landing / coming soon",
+      "phase": "MVP",
+      "sections": [
+        "masthead",
+        "hero-2.5d",
+        "ticker",
+        "demo",
+        "three-answers",
+        "personas",
+        "quote-band",
+        "compare",
+        "faq",
+        "footer"
+      ],
+      "components": [
+        "masthead",
+        "signup-form",
+        "chip",
+        "plate",
+        "app-window-mock",
+        "mode-toggle",
+        "answer-trio",
+        "persona-card",
+        "quote-band",
+        "compare-table",
+        "faq-item",
+        "button"
+      ],
+      "states": [
+        "default",
+        "signup-sent",
+        "invalid-email",
+        "reduced-motion",
+        "rtl"
+      ],
+      "painting": {
+        "subject": "detective cut-out over street lamps; office, interrogation, portraits, jazz club, evidence board, skyline",
+        "status": "ready"
+      }
+    },
+    {
+      "id": "S02",
+      "route": "/terms|/privacy|/cookies",
+      "name": "Legal pages EN/HE",
+      "phase": "MVP",
+      "sections": [
+        "masthead",
+        "draft-banner",
+        "reading-column",
+        "footer"
+      ],
+      "components": [
+        "masthead",
+        "alert",
+        "language-switch"
+      ],
+      "states": [
+        "default",
+        "rtl"
+      ],
+      "painting": {
+        "subject": "vintage typewriter with blank sheet, fountain pen and stamp",
+        "status": "to-paint"
+      }
+    },
+    {
+      "id": "S03",
+      "route": "/sign-in|/sign-up",
+      "name": "Sign up / sign in (magic link, 18+)",
+      "phase": "MVP",
+      "sections": [
+        "auth-card",
+        "plate"
+      ],
+      "components": [
+        "glass-card",
+        "input",
+        "checkbox",
+        "button",
+        "alert"
+      ],
+      "states": [
+        "empty",
+        "sending",
+        "bad-email",
+        "box-unticked"
+      ],
+      "painting": {
+        "subject": "detective holding an envelope at a frosted-glass office door",
+        "status": "to-paint"
+      }
+    },
+    {
+      "id": "S04",
+      "route": "/check-email",
+      "name": "Check your email",
+      "phase": "MVP",
+      "sections": [
+        "auth-card",
+        "plate"
+      ],
+      "components": [
+        "glass-card",
+        "button",
+        "link"
+      ],
+      "states": [
+        "sent",
+        "resend-cooldown",
+        "link-expired"
+      ],
+      "painting": {
+        "subject": "adult telegram courier handing over an envelope on a rainy street",
+        "status": "to-paint"
+      }
+    },
+    {
+      "id": "S05",
+      "route": "/waiting",
+      "name": "Waiting for approval / skip the line for $1",
+      "phase": "MVP",
+      "sections": [
+        "auth-card",
+        "skip-card",
+        "plate"
+      ],
+      "components": [
+        "glass-card",
+        "input",
+        "button",
+        "plan-card",
+        "toast"
+      ],
+      "states": [
+        "waiting",
+        "seats-full",
+        "approved",
+        "paid-trial",
+        "payment-pending"
+      ],
+      "painting": {
+        "subject": "jazz club door, warm light under it",
+        "status": "to-paint"
+      }
+    },
+    {
+      "id": "S06",
+      "route": "/welcome",
+      "name": "First run (persona, model, house rules)",
+      "phase": "MVP (EXTRAPOLATED)",
+      "sections": [
+        "stepper",
+        "step-persona",
+        "step-model",
+        "step-rules"
+      ],
+      "components": [
+        "stepper",
+        "persona-card",
+        "model-picker",
+        "mode-toggle",
+        "button",
+        "progress-dots"
+      ],
+      "states": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "skipped"
+      ],
+      "painting": {
+        "subject": "portraits; vintage radio dials; rule book under a lamp",
+        "status": "partly-ready"
+      }
+    },
+    {
+      "id": "S07",
+      "route": "/verify-age",
+      "name": "Age verification",
+      "phase": "MVP for adult content",
+      "sections": [
+        "explainer",
+        "vendor-handoff",
+        "result"
+      ],
+      "components": [
+        "glass-card",
+        "button",
+        "alert"
+      ],
+      "states": [
+        "pending",
+        "verified",
+        "failed",
+        "vendor-down"
+      ],
+      "painting": {
+        "subject": "1920s theatre ticket booth, clerk stamping a ticket",
+        "status": "to-paint"
+      }
+    },
+    {
+      "id": "S08",
+      "route": "/uncensored-gate",
+      "name": "Uncensored-lane gate (video + 5-question quiz)",
+      "phase": "Gen 1",
+      "sections": [
+        "stepper",
+        "video",
+        "quiz",
+        "acceptance"
+      ],
+      "components": [
+        "stepper",
+        "plate",
+        "radio-group",
+        "checkbox",
+        "button"
+      ],
+      "states": [
+        "watching",
+        "quiz",
+        "passed",
+        "failed-retry",
+        "accepted"
+      ],
+      "painting": {
+        "subject": "heavy vault door slightly open, light inside",
+        "status": "to-paint"
+      }
+    },
+    {
+      "id": "S10",
+      "route": "(app)",
+      "name": "App shell",
+      "phase": "MVP",
+      "sections": [
+        "sidebar",
+        "top-bar",
+        "thread-column"
+      ],
+      "components": [
+        "sidebar",
+        "history-list",
+        "plan-pill",
+        "turns-meter",
+        "model-picker",
+        "mode-toggle",
+        "language-switch",
+        "sheet"
+      ],
+      "states": [
+        "desktop",
+        "phone-sheet",
+        "rtl"
+      ],
+      "painting": {
+        "subject": "faded current-persona portrait at 5% behind the thread (EXTRAPOLATED)",
+        "status": "ready"
+      }
+    },
+    {
+      "id": "S11",
+      "route": "/chat|/chat/[chatId]",
+      "name": "Chat thread",
+      "phase": "MVP",
+      "sections": [
+        "thread",
+        "composer"
+      ],
+      "components": [
+        "message-bubble",
+        "citation-card",
+        "image-frame",
+        "composer",
+        "alert",
+        "toast"
+      ],
+      "states": [
+        "empty",
+        "streaming",
+        "blocked",
+        "self-harm-help",
+        "provider-down",
+        "offline",
+        "turn-cap"
+      ],
+      "painting": {
+        "subject": "office plate in empty state only",
+        "status": "ready"
+      }
+    },
+    {
+      "id": "S12",
+      "route": "/chat (Deep Research)",
+      "name": "Classic Deep Research",
+      "phase": "MVP",
+      "sections": [
+        "step-timeline",
+        "report",
+        "library"
+      ],
+      "components": [
+        "timeline",
+        "citation-card",
+        "button"
+      ],
+      "states": [
+        "running",
+        "stopped",
+        "done",
+        "failed-step"
+      ],
+      "painting": {
+        "subject": "endless library stacks with rolling ladder and one lamp",
+        "status": "to-paint"
+      }
+    },
+    {
+      "id": "S13",
+      "route": "/chat (Council)",
+      "name": "Council",
+      "phase": "MVP stretch",
+      "sections": [
+        "model-cards",
+        "merged-answer"
+      ],
+      "components": [
+        "answer-card",
+        "rank-badge"
+      ],
+      "states": [
+        "answering",
+        "ranking",
+        "merged"
+      ],
+      "painting": {
+        "subject": "three chairs around a round table under one lamp",
+        "status": "to-paint"
+      }
+    },
+    {
+      "id": "S14",
+      "route": "/discover",
+      "name": "Persona Discover",
+      "phase": "MVP",
+      "sections": [
+        "search",
+        "category-pills",
+        "grid"
+      ],
+      "components": [
+        "input",
+        "pill",
+        "persona-card"
+      ],
+      "states": [
+        "default",
+        "empty-search",
+        "adult-hidden"
+      ],
+      "painting": {
+        "subject": "portraits",
+        "status": "ready"
+      }
+    },
+    {
+      "id": "S15",
+      "route": "/persona/[id]",
+      "name": "Persona detail and SOUL.md",
+      "phase": "MVP",
+      "sections": [
+        "portrait",
+        "details",
+        "soul-editor"
+      ],
+      "components": [
+        "plate",
+        "toggle",
+        "code-editor",
+        "button"
+      ],
+      "states": [
+        "view",
+        "editing",
+        "saving",
+        "saved",
+        "too-long"
+      ],
+      "painting": {
+        "subject": "persona portrait",
+        "status": "ready"
+      }
+    },
+    {
+      "id": "S16",
+      "route": "(sheet)",
+      "name": "Memory panel",
+      "phase": "MVP",
+      "sections": [
+        "memory-list",
+        "actions"
+      ],
+      "components": [
+        "sheet",
+        "memory-card",
+        "button",
+        "dialog"
+      ],
+      "states": [
+        "empty",
+        "forgetting",
+        "exported"
+      ],
+      "painting": {
+        "subject": "card catalogue with one drawer open",
+        "status": "to-paint"
+      }
+    },
+    {
+      "id": "S17",
+      "route": "(overlay)",
+      "name": "Voice mode (English)",
+      "phase": "MVP",
+      "sections": [
+        "mic-plate",
+        "waveform",
+        "controls"
+      ],
+      "components": [
+        "plate",
+        "waveform",
+        "button"
+      ],
+      "states": [
+        "connecting",
+        "listening",
+        "speaking",
+        "mic-blocked",
+        "network-drop"
+      ],
+      "painting": {
+        "subject": "1920s radio studio microphone under a spotlight",
+        "status": "to-paint"
+      }
+    },
+    {
+      "id": "S19",
+      "route": "/settings",
+      "name": "Settings",
+      "phase": "MVP",
+      "sections": [
+        "account",
+        "language",
+        "theme",
+        "access-level",
+        "danger-zone"
+      ],
+      "components": [
+        "input",
+        "select",
+        "toggle",
+        "button",
+        "dialog"
+      ],
+      "states": [
+        "default",
+        "saving",
+        "delete-confirm"
+      ],
+      "painting": {
+        "subject": "wooden filing cabinet with brass label holders",
+        "status": "to-paint"
+      }
+    },
+    {
+      "id": "S20",
+      "route": "/settings/billing",
+      "name": "Plans and billing",
+      "phase": "MVP UI",
+      "sections": [
+        "plan-cards",
+        "payment",
+        "history"
+      ],
+      "components": [
+        "plan-card",
+        "button",
+        "alert",
+        "table"
+      ],
+      "states": [
+        "beta-seat-free",
+        "trial-active",
+        "trial-ending",
+        "upgraded-mid-trial",
+        "paid",
+        "payment-pending",
+        "failed"
+      ],
+      "painting": {
+        "subject": "brass cash register and ledger on a counter",
+        "status": "to-paint"
+      }
+    },
+    {
+      "id": "S21",
+      "route": "/settings/api",
+      "name": "API keys and CLI",
+      "phase": "Gen 1",
+      "sections": [
+        "key-list",
+        "create-dialog",
+        "usage",
+        "snippets"
+      ],
+      "components": [
+        "table",
+        "dialog",
+        "code-block",
+        "button"
+      ],
+      "states": [
+        "empty",
+        "created-shown-once",
+        "revoking"
+      ],
+      "painting": {
+        "subject": "key ring with old brass keys on a desk blotter",
+        "status": "to-paint"
+      }
+    },
+    {
+      "id": "S22",
+      "route": "/admin",
+      "name": "Owner console",
+      "phase": "MVP",
+      "sections": [
+        "approval-queue",
+        "seat-counter",
+        "trial-users",
+        "grants",
+        "block-events"
+      ],
+      "components": [
+        "table",
+        "filter",
+        "button",
+        "badge"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "approving",
+        "seats-full-30-of-30"
+      ],
+      "painting": {
+        "subject": "1920s telephone switchboard with patch cables",
+        "status": "to-paint"
+      }
+    },
+    {
+      "id": "S23",
+      "route": "(all)",
+      "name": "State library",
+      "phase": "MVP",
+      "sections": [
+        "empty",
+        "loading",
+        "error",
+        "blocked",
+        "offline",
+        "confirm",
+        "success"
+      ],
+      "components": [
+        "alert",
+        "toast",
+        "dialog",
+        "skeleton"
+      ],
+      "states": [
+        "all"
+      ],
+      "painting": {
+        "subject": "none",
+        "status": "n/a"
+      }
+    }
+  ]
+}

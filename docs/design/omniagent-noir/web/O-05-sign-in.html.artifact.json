@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "web/O-05-sign-in.html",
+  "entry": "web/O-05-sign-in.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-09T14:37:28.012Z",
+  "updatedAt": "2026-11-09T14:37:28.012Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build / tooling
+.next/
+out/
+dist/
+.turbo/
+.expo/
+web-build/
+*.tsbuildinfo
+
+# Native (generated)
+**/ios/
+**/android/
+
+# Env — never commit secrets at any level
+.env
+.env.*
+!.env.example
+
+# Vercel local link metadata (per-machine)
+.vercel/
+
+# Logs / OS
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.DS_Store
+*.pem
+
+# IDE
+.idea/
+.vscode/
+!.vscode/extensions.json
+
+# Graphify working output (committed artefact is docs/graphs/omniagent.json)
+graphify-out/
+
+# Misc
+coverage/
+*.orig.*
+.metro-health-check*
+.git/commit-log.txt

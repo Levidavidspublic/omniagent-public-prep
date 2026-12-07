@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<!-- ART: painting-empty-board.jpg | layer: background | motion: Ken Burns 18s + pointer/scroll parallax (painting 3px, outline word 10px, chip 12px), still under prefers-reduced-motion -->
+<html lang="en" dir="ltr" class="no-js">
+<head><script>window.__OD_ID="O-25";window.__ODQS=location.search||"";window.__OD_FILES={"O-01":"O-01-landing.html","O-02":"O-02-terms.html","O-03":"O-03-privacy.html","O-04":"O-04-cookies.html","O-05":"O-05-sign-in.html","O-06":"O-06-check-email.html","O-07":"O-07-auth-callback.html","O-08":"O-08-waiting.html","O-09":"O-09-welcome.html","O-10":"O-10-verify-age.html","O-11":"O-11-uncensored.html","O-12":"O-12-app.html","O-13":"O-13-chat.html","O-14":"O-14-chat-source.html","O-15":"O-15-research.html","O-16":"O-16-research-report.html","O-17":"O-17-council.html","O-18":"O-18-discover.html","O-19":"O-19-personas-companion.html","O-20":"O-20-chat-memory.html","O-21":"O-21-voice.html","O-22":"O-22-settings.html","O-23":"O-23-plans.html","O-24":"O-24-checkout.html","O-25":"O-25-404.html","O-26":"O-26-admin.html","O-27":"O-27-admin-grants.html","O-28":"O-28-admin-blocks.html","O-29":"O-29-settings-api.html","O-30":"O-30-api.html","O-31":"O-31-studio.html","O-32":"O-32-chat-table.html","O-33":"O-33-photos.html","O-34":"O-34-video.html","O-35":"O-35-drama.html","O-36":"O-36-drama-new.html","O-37":"O-37-notebooks.html","O-38":"O-38-capabilities.html","O-39":"O-39-settings-providers.html","O-40":"O-40-creators.html","O-41":"O-41-live.html","O-42":"O-42-renders.html","O-43":"O-43-provenance.html","O-44":"O-44-report.html","O-45":"O-45-dramas.html","O-46":"O-46-comics.html","O-47":"O-47-home.html","O-48":"O-48-pricing.html","O-49":"O-49-compare.html","O-50":"O-50-about.html","O-51":"O-51-faq.html","O-52":"O-52-changelog.html","O-53":"O-53-trust.html","O-54":"O-54-for-creators.html","O-55":"O-55-contact.html","O-56":"O-56-dashboard.html","O-57":"O-57-usage.html","O-58":"O-58-settings-security.html","O-59":"O-59-checkout-failed.html","O-60":"O-60-upgrade.html","O-61":"O-61-trial-ending.html","O-62":"O-62-admin-overview.html","O-63":"O-63-admin-seats-demo-seat.html","O-64":"O-64-500.html","O-65":"O-65-offline.html","O-66":"O-66-maintenance.html","O-67":"O-67-rate-limited.html"};
+(function(){function nav(id,q){var f=window.__OD_FILES[id];if(!f)return;var s=f;if(q){s+=((s.indexOf("?")<0)?"?":"&")+q;}location.href=s;}
+window.__odnav=nav;
+document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("[data-open-index]"):null;if(b){e.preventDefault();if(window.parent!==window){window.parent.postMessage({od:"index"},"*");}else{location.href="index.html";}return;}var a=e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href")||"";if(h.indexOf("#od:")===0){e.preventDefault();var r=h.slice(4),i=r.indexOf("?");nav(i<0?r:r.slice(0,i),i<0?"":r.slice(i+1));}},true);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniAgent · No such file</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Frank+Ruhl+Libre:wght@400;500;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* OmniAgent "Noir Edition" — Open Design token contract (od-design-system-project/v1).
+ * Every shared schema token (A1 + A2 + B-slot) is declared. Brand extras live in DESIGN.md §12.
+ * Ground truth: reference/omniagent-coming-soon-reference-v6.html (8 Nov 2026). */
+:root {
+  /* Surface — warm newspaper paper */
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --surface-warm: #f2efe8;
+
+  /* Foreground — ink */
+  --fg: #111111;
+  --fg-2: #2b2b2b;
+  --muted: #4a4a4a;
+  --meta: #6b6b6b;
+
+  /* Border — hairlines; strong rules use var(--fg) */
+  --border: rgba(17, 17, 17, 0.14);
+  --border-soft: rgba(17, 17, 17, 0.08);
+
+  /* Accent — smoky rose, max 2 visible uses per screen */
+  --accent: #a3445f;
+  --accent-on: #ffffff;
+  --accent-hover: color-mix(in oklab, var(--accent), black 8%);
+  --accent-active: color-mix(in oklab, var(--accent), black 14%);
+
+  /* Semantic — muted, print-like */
+  --success: #2f7d4f;
+  --warn: #b7791f;
+  --danger: #b42318;
+
+  /* Typography — fonts (Google Fonts: Instrument Serif, Frank Ruhl Libre, IBM Plex Sans Hebrew, IBM Plex Mono) */
+  --font-display: "Instrument Serif", "Frank Ruhl Libre", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans Hebrew", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+
+  /* Typography — scale */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 17px;
+  --text-lg: 20px;
+  --text-xl: 26px;
+  --text-2xl: 44px;
+  --text-3xl: 64px;
+  --text-4xl: 92px;
+  --leading-body: 1.6;
+  --leading-tight: 0.95;
+  --tracking-display: -0.015em;
+
+  /* Spacing — 4pt */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --section-y-desktop: 72px;
+  --section-y-tablet: 56px;
+  --section-y-phone: 48px;
+
+  /* Radius — plates sm, inputs/answer cards md, glass lg, buttons pill */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  /* Elevation — flat print, ring, and frosted glass */
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1px var(--border);
+  --elev-raised: inset 0 1px 0 #ffffff, 0 1px 0 rgba(0, 0, 0, 0.04), 0 22px 50px rgba(17, 17, 17, 0.12);
+
+  /* Focus — paper gap + rose ring, visible on paper and on ink */
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+
+  /* Motion — one reveal curve (Prestige-style); reveal duration 1000ms lives in DESIGN.md §12 */
+  --motion-fast: 180ms;
+  --motion-base: 320ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --container-max: 1240px;
+  --container-gutter-desktop: 40px;
+  --container-gutter-tablet: 24px;
+  --container-gutter-phone: 20px;
+}
+
+/* Page-level extras (DESIGN.md §12). Not part of the shared token contract, so they live here, not in tokens.css. */
+:root{
+  --noise:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJibWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjg1IiBudW1PY3RhdmVzPSIzIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PGZlQ29sb3JNYXRyaXggdmFsdWVzPSIwIDAgMCAwIDAgIDAgMCAwIDAgMCAgMCAwIDAgMCAwICAwIDAgMC41NSIgLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjYykiLz48L3N2Zz4=);
+  --canvas:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNjAiIGhlaWdodD0iMjYwIj48ZmlsdGVyIGlkPSJjIj48ZmVUdXJibWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjU1IC4wNyIgbnVtT2N0YXZlcz0iNCBzZWVkPSI3Ii8+PGZlQ29sb3JNYXRyaXggdmFsdWU9IjAgMCAwIDAgIC41IDAgMCAwIDAgLjUgMCAwIDAgMCAwIDAgIDEuMSAtLjI1Ii8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI2NjKSIvPjwvc3ZnPg==);
+  --ease-slink:cubic-bezier(.34,1.56,.64,1);
+  --reveal-duration:1000ms;
+  --rose-tint:color-mix(in oklab,var(--accent) 7%,transparent);
+  --ink-shadow:8px 8px 0 var(--fg);
+  --glass-fill:color-mix(in oklab,var(--surface) 55%,transparent);
+  --glass-edge:color-mix(in oklab,var(--surface) 90%,transparent);
+  --halftone:radial-gradient(color-mix(in oklab,var(--fg) 16%,transparent) 1px,transparent 1.6px);
+  /* One soft light from the top-left: every panel casts away from it */
+  --cast-shadow:20px 30px 60px color-mix(in oklab,var(--fg) 26%,transparent),0 1px 2px color-mix(in oklab,var(--fg) 14%,transparent);
+  --cast-shadow-soft:10px 16px 34px color-mix(in oklab,var(--fg) 18%,transparent),0 1px 2px color-mix(in oklab,var(--fg) 10%,transparent);
+  --panel-fill:color-mix(in oklab,var(--surface) 78%,transparent);
+  --sheet-fill:color-mix(in oklab,var(--surface) 92%,transparent);
+}
+html[lang=he]{--font-display:"Frank Ruhl Libre",Georgia,serif}
+
+.delay-1{--d:.15s}.delay-2{--d:.3s}.delay-3{--d:.45s}
+
+/* S25 · Not found / error page — a paper sheet floating over a noir band */
+.nf{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"scene" "actions";row-gap:var(--space-6);max-width:var(--container-max);margin:0 auto;padding:0 var(--container-gutter-desktop) var(--space-12);--band-h:clamp(400px,44vh,520px)}
+.nf__bg{position:absolute;inset:0;z-index:-1;background-image:var(--halftone);background-size:9px 9px;-webkit-mask-image:radial-gradient(66% 56% at 12% 66%,black 0%,transparent 74%);mask-image:radial-gradient(66% 56% at 12% 66%,black 0%,transparent 74%)}
+.nf__shafts{position:absolute;inset:0;z-index:5;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(104deg,transparent 30%,color-mix(in oklab,var(--surface) 30%,transparent) 42%,transparent 54%,color-mix(in oklab,var(--surface) 20%,transparent) 66%,transparent 78%)}
+.nf__intro{grid-area:scene;align-self:end;justify-self:start;position:relative;z-index:3;width:min(680px,100%)}
+.nf__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--space-4);background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-md);padding:var(--space-5) var(--space-6);box-shadow:var(--cast-shadow)}
+.nf__head .display{margin:0 0 var(--space-2);max-width:14em}
+.nf__body{margin:0;max-width:42ch;color:var(--fg-2);font-size:var(--text-base);line-height:1.6}
+.nf .alert{margin:0 0 var(--space-4)}
+.nf__chip{position:absolute;inset-inline-end:-18px;inset-block-start:var(--space-4);padding:9px 16px;font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;box-shadow:var(--cast-shadow-soft);animation:chip-bob 7s ease-in-out infinite}
+@keyframes chip-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.nf__actions{grid-area:actions;display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center}
+.nf__actions .button{min-width:190px}
+@media (max-width:1023px){
+  .nf{grid-template-areas:"scene" "actions";padding:0 var(--container-gutter-phone) var(--space-12);--band-h:clamp(320px,40vh,420px)}
+  .nf .plate--scene{margin-inline:calc(var(--container-gutter-phone) * -1)}
+  .nf__head .display{font-size:var(--text-2xl)}
+  .nf__chip{inset-inline-end:var(--space-3);inset-block-start:var(--space-3)}
+  .nf__actions .button{width:100%}
+}
+
+/* Public masthead and footer (from example-S01-landing.html, tokenised) */
+.mast{padding:var(--space-4) var(--container-gutter-desktop) 0}
+.mast-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:var(--text-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);gap:var(--space-3)}
+.brand{display:flex;justify-content:center;align-items:center;gap:var(--space-3);padding:var(--space-2) 0 var(--space-2);text-decoration:none;color:var(--fg)}
+.brand b{font-family:var(--font-display);font-weight:400;font-size:clamp(44px,6vw,78px);letter-spacing:-.01em;line-height:1}
+.brand i{font-style:italic}
+.brand svg{width:34px;height:34px;flex:none}
+.rules{border-top:1px solid var(--fg);border-bottom:3px double var(--fg);height:6px;transform-origin:center;animation:rule 1.4s var(--ease-standard) both}
+@keyframes rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.navrow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-3);padding:var(--space-2) 0;font-size:var(--text-sm)}
+.navrow nav{display:flex;gap:var(--space-6);flex-wrap:wrap}
+.navrow nav a{color:var(--fg);text-decoration:none;position:relative}
+.navrow .button{color:var(--bg)}
+.navrow nav a::after{content:"";position:absolute;inset-inline:0;bottom:-3px;height:1px;background:var(--fg);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease-standard)}
+.navrow nav a:hover::after{transform:scaleX(1)}
+[dir=rtl] .navrow nav a::after{transform-origin:right}
+.navrow nav a[aria-current=page]::after{background:var(--accent);transform:scaleX(1)}
+.navrow a:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--radius-sm)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--space-3);padding:var(--space-5) var(--container-gutter-desktop);border-top:3px double var(--fg);font-size:var(--text-sm);color:var(--fg-2)}
+.foot i{font-family:var(--font-display);font-size:var(--text-lg)}
+@media (max-width:920px){
+  .mast{padding:var(--space-3) var(--container-gutter-phone) 0}
+  .navrow nav{gap:var(--space-4)}
+  .foot{padding:var(--space-5) var(--container-gutter-phone)}
+}
+
+/* OmniAgent Noir: shared components. Only tokens (tokens.css) and page extras (screens.css). No raw colours. */
+*{box-sizing:border-box}
+html{background:var(--surface-warm)}
+body{margin:0;color:var(--fg);font-family:var(--font-body);font-size:var(--text-base);line-height:var(--leading-body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[data-state]:not(.is-current){display:none!important}
+[hidden]{display:none!important}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Paper sheet with film grain */
+.site{position:relative;max-width:var(--container-max);margin:var(--space-5) auto var(--space-12);background:var(--bg);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px color-mix(in oklab,var(--fg) 18%,transparent);isolation:isolate;min-height:calc(100vh - 2 * var(--space-5))}
+.site::after{content:"";position:absolute;inset:0;background:var(--noise);opacity:.09;mix-blend-mode:multiply;pointer-events:none;z-index:40}
+
+/* Buttons */
+.button{font:inherit;font-weight:500;font-size:var(--text-base);border:0;cursor:pointer;border-radius:var(--radius-pill);padding:13px 22px;background:var(--fg);color:var(--bg);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:44px;position:relative;overflow:hidden;transition:transform .45s var(--ease-slink),box-shadow .45s var(--ease-standard)}
+.button::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,color-mix(in oklab,var(--surface) 35%,transparent) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s var(--ease-standard)}
+.button:hover::after{transform:translateX(120%)}
+.button:hover{box-shadow:0 10px 24px color-mix(in oklab,var(--fg) 18%,transparent)}
+.button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.button--outline{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+.button--outline:focus-visible{box-shadow:inset 0 0 0 1px var(--fg),var(--focus-ring)}
+.button--small{padding:8px 16px;font-size:var(--text-sm);min-height:40px}
+.button--block{width:100%}
+.button[disabled]{opacity:.55;cursor:not-allowed}
+.lang-toggle{font:inherit;font-size:var(--text-sm);background:var(--surface);color:var(--fg);border:1px solid var(--border);border-radius:var(--radius-pill);padding:6px 14px;cursor:pointer;min-height:36px}
+.lang-toggle:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+
+/* Liquid glass */
+.glass{position:relative;border-radius:var(--radius-lg);background:var(--glass-fill);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border:1px solid var(--glass-edge);box-shadow:var(--elev-raised)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(140deg,color-mix(in oklab,var(--surface) 70%,transparent),transparent 45%)}
+.glass>*{position:relative}
+
+/* Kicker + headings */
+.kicker{font-size:var(--text-xs);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--space-3);display:flex;align-items:center;gap:var(--space-3)}
+.kicker::before{content:"";width:28px;height:1px;background:var(--fg)}
+.display{font-family:var(--font-display);font-weight:400;font-size:clamp(40px,5vw,var(--text-3xl));line-height:var(--leading-tight);letter-spacing:var(--tracking-display);margin:0 0 var(--space-4)}
+.display em{font-style:italic;color:var(--accent)}
+.lede{font-family:var(--font-display);font-size:var(--text-xl);line-height:1.35;color:var(--fg-2);margin:0 0 var(--space-5);max-width:30em}
+.note{font-size:var(--text-sm);color:var(--muted);margin:var(--space-3) 0 0}
+
+/* Alerts */
+.alert{display:flex;gap:var(--space-3);align-items:flex-start;padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);border:1px solid var(--border);background:var(--surface);font-size:var(--text-sm);margin-bottom:var(--space-4)}
+.alert__icon{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:var(--text-xs);font-weight:600;color:var(--surface)}
+.alert--danger .alert__icon{background:var(--danger)}
+.alert--warn .alert__icon{background:var(--warn)}
+.alert--success .alert__icon{background:var(--success)}
+.alert--info .alert__icon{background:var(--fg)}
+
+/* Plate: framed painting with canvas texture */
+.plate{margin:0;position:relative;overflow:hidden;border:1px solid var(--fg);border-radius:var(--radius-sm);box-shadow:var(--ink-shadow);background:var(--fg);aspect-ratio:4/5;rotate:.6deg}
+.plate__img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);clip-path:inset(0 0 0 0)}
+.plate::after{content:"";position:absolute;inset:0;background:var(--canvas),var(--noise);background-size:260px 260px,200px 200px;mix-blend-mode:soft-light;opacity:.85;pointer-events:none}
+.plate__caption{position:absolute;inset-inline-start:var(--space-4);bottom:var(--space-3);z-index:2;font-family:var(--font-display);font-style:italic;font-size:var(--text-sm);color:var(--bg);text-shadow:0 1px 8px color-mix(in oklab,var(--fg) 70%,transparent)}
+
+/* S25 · The painting is a background plane, never a box in a frame */
+.plate--scene{grid-area:scene;align-self:start;justify-self:stretch;height:var(--band-h);aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;rotate:0deg;background:var(--fg);z-index:0;overflow:hidden;margin-block-start:var(--space-6);margin-inline:calc(var(--container-gutter-desktop) * -1);animation:scene-in 1.6s var(--ease-standard) both}
+@keyframes scene-in{from{opacity:0;transform:translateY(16px) scale(1.02)}to{opacity:1;transform:none}}
+.plate--scene .plate__img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;object-position:58% 40%;filter:grayscale(1) contrast(1.08) brightness(.94);transform-origin:56% 38%;animation:kenburns 18s ease-in-out infinite alternate}
+.plate--scene .scene__wash{position:absolute;inset:0;z-index:1;background:linear-gradient(104deg,color-mix(in oklab,var(--bg) 78%,transparent) 0%,color-mix(in oklab,var(--bg) 52%,transparent) 26%,color-mix(in oklab,var(--bg) 10%,transparent) 58%,color-mix(in oklab,var(--fg) 48%,transparent) 100%)}
+.plate--scene .scene__dots{position:absolute;inset:0;z-index:2;background-image:var(--halftone);background-size:9px 9px;opacity:.32;-webkit-mask-image:radial-gradient(58% 56% at 80% 38%,black 0%,transparent 74%);mask-image:radial-gradient(58% 56% at 80% 38%,black 0%,transparent 74%)}
+.plate--scene .scene__blinds{position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(104deg,color-mix(in oklab,var(--fg) 14%,transparent) 0 10px,transparent 10px 46px);opacity:.5;-webkit-mask-image:linear-gradient(to left,black 0%,transparent 62%);mask-image:linear-gradient(to left,black 0%,transparent 62%)}
+.plate--scene .scene__light{position:absolute;inset:0;z-index:3;background:radial-gradient(74% 58% at 4% 0%,color-mix(in oklab,var(--surface) 60%,transparent),transparent 66%)}
+.plate--scene .scene__vignette{position:absolute;inset:0;z-index:3;background:radial-gradient(126% 104% at 52% 44%,transparent 34%,color-mix(in oklab,var(--fg) 40%,transparent) 100%);box-shadow:inset 0 0 110px 30px color-mix(in oklab,var(--fg) 46%,transparent);pointer-events:none}
+.plate--scene .scene__grain{position:absolute;inset:0;z-index:4;background:var(--noise);opacity:.09;mix-blend-mode:multiply}
+.plate--scene .plate__caption{inset-inline-start:auto;inset-inline-end:var(--space-8);bottom:var(--space-6);z-index:5;max-width:min(420px,74%);padding:var(--space-5) var(--space-5) var(--space-3);background:linear-gradient(to top,color-mix(in oklab,var(--fg) 78%,transparent),transparent 88%)}
+[dir=rtl] .plate--scene .scene__wash,[dir=rtl] .plate--scene .scene__light,[dir=rtl] .plate--scene .scene__blinds,[dir=rtl] .plate--scene .scene__dots{transform:scaleX(-1)}
+/* Foreground: the giant outline word, one per page state, bleeding off the end edge */
+.scene__word{grid-area:scene;align-self:start;justify-self:end;z-index:1;margin:0;margin-block-start:var(--space-6);margin-inline-end:calc(var(--container-gutter-desktop) * -1);padding-inline-start:var(--space-8);font-family:var(--font-display);font-weight:400;font-size:clamp(104px,15vw,208px);line-height:.82;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px color-mix(in oklab,var(--bg) 64%,transparent);opacity:.5;white-space:nowrap;pointer-events:none;user-select:none;animation:word-drift 26s ease-in-out infinite alternate}
+@keyframes word-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-12px,0)}}
+@media (max-width:1023px){
+  .plate--scene{margin-block-start:0;margin-inline:calc(var(--container-gutter-phone) * -1)}
+  .scene__word{margin-inline-end:calc(var(--container-gutter-phone) * -1);font-size:clamp(72px,20vw,132px);padding-inline-start:var(--space-5)}
+}
+
+/* Reveal motion (fades in AND back out) */
+.reveal{opacity:0;translate:0 28px;filter:blur(6px);transition:opacity var(--reveal-duration) var(--ease-standard),translate var(--reveal-duration) var(--ease-standard),filter var(--reveal-duration) var(--ease-standard);transition-delay:var(--d,0s)}
+.reveal.is-in{opacity:1;translate:0 0;filter:none}
+.plate.reveal{translate:0 0;filter:none}
+.plate.reveal .plate__img{clip-path:inset(0 100% 0 0);transition:clip-path 1.3s var(--ease-standard) .1s}
+.plate.reveal.is-in .plate__img{clip-path:inset(0 0 0 0);animation:kenburns 18s ease-in-out 1.4s infinite alternate}
+@keyframes kenburns{to{scale:1.08}}
+.no-js .reveal{opacity:1;translate:0 0;filter:none}
+.no-js .plate.reveal .plate__img{clip-path:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;translate:0 0;filter:none}
+  .plate.reveal .plate__img{clip-path:none}
+  .plate{rotate:0deg}
+}
+@media (max-width:760px){
+  .site{margin:0;border-radius:0}
+}
+
+</style>
+</head>
+<body>
+<div class="site">
+  <header class="mast" data-component="masthead">
+    <div class="mast-top">
+      <span data-he="גיליון א׳ · מס׳ 1">Vol. I · No. 1</span>
+      <span data-he="תנאים · פרטיות · עוגיות">Terms · Privacy · Cookies</span>
+      <span>omniagent1.dev</span>
+    </div>
+    <div class="brand">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="none" stroke="currentColor"/><path d="M8 15h18l-2-4c-1-2-3-3-7-3s-6 1-7 3z" fill="currentColor"/><rect x="6" y="15" width="22" height="2.4" rx="1.2" fill="currentColor"/><path d="M11 22c2 2 4 3 6 3s4-1 6-3" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <b>Omni<i>Agent</i></b>
+    </div>
+    <div class="rules"></div>
+    <div class="navrow">
+      <nav aria-label="Legal pages" data-he-label="דפי תנאים">
+        <a href="#od:O-02?page=terms" data-he="תנאים">Terms</a>
+        <a href="#od:O-02?page=privacy" data-he="פרטיות">Privacy</a>
+        <a href="#od:O-02?page=cookies" data-he="עוגיות">Cookies</a>
+      </nav>
+      <a class="button button--small" href="#od:O-01" data-he="הצטרפו לבטא">Join the beta</a>
+    </div>
+  </header>
+
+  <main data-screen="S25" data-default-state="404" class="nf">
+    <div class="nf__bg" aria-hidden="true"></div>
+
+    <!-- Foreground: the giant outline word, one per page state -->
+    <p class="scene__word is-current" data-state="404" aria-hidden="true" data-he="אין קובץ">NO FILE</p>
+    <p class="scene__word" data-state="500" aria-hidden="true" data-he="נשבר">BROKE</p>
+    <p class="scene__word" data-state="offline" aria-hidden="true" data-he="לא מקוון">OFFLINE</p>
+
+    <!-- Background plane: the noir painting, cropped like a film still -->
+    <figure class="plate plate--scene" data-component="plate">
+      <img class="plate__img" src="../assets/painting-empty-board.jpg" width="1400" height="781" alt="An empty framed board on a dark wall with a few pins and wires hanging from it and a desk lamp at the lower right, painted in black and white." data-he-alt="לוח ממוסגר ריק על קיר אפל, כמה סיכות וחוטים תלויים ממנו ושולחן נורה לימין למטה, בציור שחור־לבן.">
+      <span class="scene__wash"></span>
+      <span class="scene__dots"></span>
+      <span class="scene__blinds"></span>
+      <span class="scene__light"></span>
+      <span class="scene__vignette"></span>
+      <span class="scene__grain"></span>
+      <figcaption class="plate__caption" data-he="איור 3: סיכה אחת. ותו לא.">Fig. 3: One pin. Nothing else.</figcaption>
+    </figure>
+
+    <!-- Foreground: two soft light shafts crossing the panels -->
+    <span class="nf__shafts" aria-hidden="true"></span>
+
+    <div class="nf__intro">
+      <div class="nf__head">
+        <div>
+          <p class="alert alert--warn" data-state="offline" role="status">
+            <span class="alert__icon" aria-hidden="true">!</span>
+            <span data-he="אתם לא מקוונים.">You're offline.</span>
+          </p>
+          <h1 class="display" id="nf-title">
+            <span data-state="404" class="is-current" data-he="אין כזה <em>קובץ</em>.">No such <em>file</em>.</span>
+            <span data-state="500" data-he="משהו נשבר אצלנו. נסו שוב.">Something broke on our side. Try again.</span>
+            <span data-state="offline" data-he="אתם לא מקוונים.">You're offline.</span>
+          </h1>
+          <p class="nf__body" data-state="404" data-he="הדף הזה אינו ברשומות שלנו. חזרו לרשימת התיקים.">That page isn't in our records. Head back to the case list.</p>
+          <p class="nf__body" data-state="offline" data-he="הדף הזה אינו ברשומות שלנו. חזרו לרשימת התיקים.">That page isn't in our records. Head back to the case list.</p>
+        </div>
+        <button class="lang-toggle" type="button" data-lang-toggle data-he="English">עברית</button>
+      </div>
+      <p class="nf__chip glass" data-component="chip" data-he="גיליון א׳ · מס׳ 1">Vol. I · No. 1</p>
+    </div>
+
+    <div class="nf__actions" data-component="actions">
+      <a class="button" id="go-chat" href="#od:O-13" data-state="404" hidden data-he="לצ׳אט">Go to chat</a>
+      <a class="button" id="go-home" href="#od:O-01" data-state="404" data-he="לדף הבית">Go home</a>
+      <button class="button" type="button" id="reload" data-state="500 offline" data-component="button" data-he="טעינה מחדש">Reload</button>
+    </div>
+  </main>
+
+  <footer class="foot" data-component="footer">
+    <span data-he="OmniAgent. קוד פתוח תחת GPL-3.0. נבנה על ידי אנשים שקראו את התנאים כדי שלא תצטרכו אתם.">OmniAgent. Open source under GPL-3.0. Built by people who read the terms so you don't have to.</span>
+    <i data-he="— ליברטי ליארי, בלש פרטי. להזמנה. לא לשיפוט.">— Liberty Leary, private eye. For hire. Not for judging.</i>
+  </footer>
+</div>
+<script>
+/* OmniAgent Noir: shared behaviour for every screen.
+   ?lang=he  → Hebrew, right-to-left      ?state=<name> → show that state
+   Content works without this file. It only adds language, states and motion. */
+(function () {
+  const root = document.documentElement;
+  root.classList.remove('no-js');
+  const params = new URLSearchParams((window.__ODQS||''));
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Language: every element with data-he keeps its English in data-en */
+  function setLang(lang) {
+    const he = lang === 'he';
+    root.lang = he ? 'he' : 'en';
+    root.dir = he ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-he]').forEach(el => {
+      if (!el.hasAttribute('data-en')) el.setAttribute('data-en', el.innerHTML);
+      el.innerHTML = he ? el.getAttribute('data-he') : el.getAttribute('data-en');
+    });
+    document.querySelectorAll('[data-he-placeholder]').forEach(el => {
+      if (!el.hasAttribute('data-en-placeholder')) el.setAttribute('data-en-placeholder', el.placeholder);
+      el.placeholder = he ? el.getAttribute('data-he-placeholder') : el.getAttribute('data-en-placeholder');
+    });
+    document.querySelectorAll('[data-he-alt]').forEach(el => {
+      if (!el.hasAttribute('data-en-alt')) el.setAttribute('data-en-alt', el.alt);
+      el.alt = he ? el.getAttribute('data-he-alt') : el.getAttribute('data-en-alt');
+    });
+    document.querySelectorAll('[data-he-label]').forEach(el => {
+      if (!el.hasAttribute('data-en-label')) el.setAttribute('data-en-label', el.getAttribute('aria-label') || '');
+      el.setAttribute('aria-label', he ? el.getAttribute('data-he-label') : el.getAttribute('data-en-label'));
+    });
+  }
+  setLang(params.get('lang') === 'he' ? 'he' : 'en');
+  document.querySelectorAll('[data-lang-toggle]').forEach(b => b.addEventListener('click', () => setLang(root.lang === 'he' ? 'en' : 'he')));
+
+  /* States: <main data-default-state="x">, elements with data-state="x y" */
+  const main = document.querySelector('main[data-screen]');
+  function setState(name) {
+    const current = name || (main && main.dataset.defaultState);
+    document.querySelectorAll('[data-state]').forEach(el => {
+      el.classList.toggle('is-current', el.dataset.state.split(' ').includes(current));
+    });
+    if (main) main.dataset.currentState = current;
+  }
+  setState(params.get('state'));
+  document.querySelectorAll('[data-go-state]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); setState(b.dataset.goState); }));
+  window.omniSetState = setState;
+
+  /* Reveal: fade in, and back out when scrolled away */
+  const reveals = document.querySelectorAll('.reveal');
+  if (still || !('IntersectionObserver' in window)) reveals.forEach(el => el.classList.add('is-in'));
+  else {
+    const io = new IntersectionObserver(entries => entries.forEach(en => en.target.classList.toggle('is-in', en.isIntersecting)), { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+  }
+
+  /* Magnetic buttons */
+  if (!still && matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.button').forEach(b => {
+      b.addEventListener('pointermove', e => {
+        const r = b.getBoundingClientRect();
+        b.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.18}px ${(e.clientY - r.top - r.height / 2) * 0.25}px`;
+      });
+      b.addEventListener('pointerleave', () => { b.style.translate = ''; });
+    });
+  }
+
+  /* Depth: the painting moves least, the outline word and the chip move most */
+  if (!still) {
+    let tx = 0, ty = 0, sy = window.scrollY, raf = null;
+    const clamp = v => Math.max(-12, Math.min(12, v));
+    function draw() {
+      raf = null;
+      const sh = clamp(sy * 0.06);
+      document.querySelectorAll('.plate--scene .plate__img').forEach(el => {
+        el.style.translate = clamp(tx * 0.25) + 'px ' + clamp(ty * 0.25 - sh * 0.12) + 'px';
+      });
+      document.querySelectorAll('.scene__word, .auth__word').forEach(el => {
+        el.style.translate = clamp(tx * 0.85) + 'px ' + clamp(ty * 0.85 - sh * 0.65) + 'px';
+      });
+      document.querySelectorAll('.nf__chip, .auth__chip').forEach(el => {
+        el.style.translate = clamp(tx * 1) + 'px ' + clamp(ty * 1 - sh * 0.9) + 'px';
+      });
+    }
+    function schedule() { if (!raf) raf = requestAnimationFrame(draw); }
+    if (matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('pointermove', e => {
+        tx = (e.clientX / window.innerWidth - 0.5) * 24;
+        ty = (e.clientY / window.innerHeight - 0.5) * 18;
+        schedule();
+      }, { passive: true });
+    }
+    window.addEventListener('scroll', () => { sy = window.scrollY; schedule(); }, { passive: true });
+    schedule();
+  }
+})();
+</script>
+<script>
+/* S25 · Not found / error page.
+   ?state=404|500|offline   ?signed=in shows the signed-in button   ?lang=he  Hebrew, right-to-left */
+(function () {
+  const params = new URLSearchParams((window.__ODQS||''));
+  const signed = params.get('signed') === 'in';
+  const goChat = document.getElementById('go-chat');
+  const goHome = document.getElementById('go-home');
+  if (goChat) goChat.hidden = !signed;
+  if (goHome) goHome.hidden = signed;
+
+  const reload = document.getElementById('reload');
+  if (reload) reload.addEventListener('click', () => { location.reload(); });
+})();
+</script>
+</body>
+</html>

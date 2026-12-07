@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "mobile/O-19-personas-companion.html",
+  "entry": "mobile/O-19-personas-companion.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-09T14:37:28.025Z",
+  "updatedAt": "2026-11-09T14:37:28.025Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "web/O-18-discover.html",
+  "entry": "web/O-18-discover.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-09T14:37:28.023Z",
+  "updatedAt": "2026-11-09T14:37:28.023Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

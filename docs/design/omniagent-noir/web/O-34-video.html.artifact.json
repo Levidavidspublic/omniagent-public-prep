@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "web/O-34-video.html",
+  "entry": "web/O-34-video.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-09T14:37:28.040Z",
+  "updatedAt": "2026-11-09T14:37:28.040Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

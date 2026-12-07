@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "web/O-41-live.html",
+  "entry": "web/O-41-live.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-09T14:37:28.046Z",
+  "updatedAt": "2026-11-09T14:37:28.046Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

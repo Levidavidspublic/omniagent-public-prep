@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "web/O-67-rate-limited.html",
+  "entry": "web/O-67-rate-limited.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-09T14:37:28.067Z",
+  "updatedAt": "2026-11-09T14:37:28.067Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

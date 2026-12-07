@@ -1,0 +1,772 @@
+# OmniAgent backlog — next sessions (2026-10-30)
+
+19 READY tickets for the next loop sessions, in dependency order. None are OPEN, none have NEEDS FIX notes, and every dependency is #109 or a ticket in this file (batch 1: OA-FOUNDATION-01 to 10; batch 2 follows).
+The full 454-ticket draft (113 OPEN) stays off-repo until these land. Numbers without a linked source are UNKNOWN.
+
+DONE commands use Bun and assume #109 (Bun migration) has landed and added them to `factory/SLOTS.md` Commands; until then report `blocked: missing command <name>`.
+
+## Tickets in dependency order
+
+### OA-FOUNDATION-01 — Web route inventory manifest and test
+- Status: READY
+- Type: component · Stage: MVP · Estimate: 2.0h
+- Depends on: #109
+- SCOPE:
+  - apps/web/app/
+- MUTATES:
+  - apps/web/app/route-inventory.ts
+  - apps/web/app/route-inventory.test.ts
+- Purpose: Record every current and planned web route so later UI work has one accurate map.
+- Sources:
+  - docs/APP-FLOW.md §2 Today versus planned
+  - repo file tree apps/web/app/
+- Spec:
+  - Create apps/web/app/route-inventory.ts that exports WEB_ROUTE_INVENTORY as an Object.freeze array of objects with shape { path: string, file: string, kind: 'page'|'route'|'layout', status: 'actual'|'planned' }.
+  - Include exactly these entries, in this order: {path:'/', file:'apps/web/app/page.tsx', kind:'page', status:'actual'}; {path:'/page1', file:'apps/web/app/page1/page.tsx', kind:'page', status:'actual'}; {path:'/page2', file:'apps/web/app/page2/page.tsx', kind:'page', status:'actual'}; {path:'/page3', file:'apps/web/app/page3/page.tsx', kind:'page', status:'actual'}; {path:'/contact', file:'apps/web/app/contact/page.tsx', kind:'page', status:'actual'}; {path:'/checkout', file:'apps/web/app/checkout/route.ts', kind:'route', status:'actual'}; {path:'/success', file:'apps/web/app/success/page.tsx', kind:'page', status:'actual'}; {path:'/terms', file:'apps/web/app/terms/page.tsx', kind:'page', status:'actual'}; {path:'/privacy', file:'apps/web/app/privacy/page.tsx', kind:'page', status:'actual'}; {path:'/sign-in', file:'apps/web/app/sign-in/page.tsx', kind:'page', status:'planned'}; {path:'/sign-up', file:'apps/web/app/sign-up/page.tsx', kind:'page', status:'planned'}; {path:'/chat', file:'apps/web/app/chat/page.tsx', kind:'page', status:'planned'}.
+  - Create apps/web/app/route-inventory.test.ts that imports WEB_ROUTE_INVENTORY from './route-inventory' with bun:test, asserts the path array equals the exact list above, asserts every status:'actual' entry has a file starting with 'apps/web/app/', and asserts there are exactly 12 entries.
+  - Run bun test apps/web/app/route-inventory.test.ts and make it pass.
+- States:
+  - default: the module exports WEB_ROUTE_INVENTORY exactly as specified
+- Out of scope:
+  - Changing existing page, route, or layout files
+  - package.json, lockfiles, or config files
+  - Backend or mobile files
+  - Adding or removing routes
+- Acceptance:
+  - apps/web/app/route-inventory.ts exists
+  - apps/web/app/route-inventory.test.ts exists
+  - bun test apps/web/app/route-inventory.test.ts exits 0
+  - No file outside mutates is changed
+- DONE: `bun test apps/web/app/route-inventory.test.ts`
+- EVIDENCE:
+  - PR diff shows only the two new files; paste the passing bun test output.
+- Detailed-enough check (include.md §5, deepseek-v4.1-flash): PASS
+- Numbers:
+  - none
+- Unknowns:
+  - UNKNOWN — final /settings route path (docs writer/Amit); intentionally omitted from this inventory
+
+### OA-FOUNDATION-02 — Mobile route inventory manifest and test
+- Status: READY
+- Type: component · Stage: MVP · Estimate: 2.0h
+- Depends on: #109
+- SCOPE:
+  - apps/mobile/app/
+- MUTATES:
+  - apps/mobile/app/route-inventory.ts
+  - apps/mobile/app/route-inventory.test.ts
+- Purpose: Record every current mobile route and layout so later Expo work has one accurate map.
+- Sources:
+  - docs/APP-FLOW.md §2 Today versus planned
+  - repo file tree apps/mobile/app/
+- Spec:
+  - Create apps/mobile/app/route-inventory.ts that exports MOBILE_ROUTE_INVENTORY as an Object.freeze array of objects with shape { path: string, file: string, kind: 'page'|'layout', status: 'actual' }.
+  - Include exactly these entries, in this order: {path:'/(auth)', file:'apps/mobile/app/(auth)/_layout.tsx', kind:'layout', status:'actual'}; {path:'/(auth)/index', file:'apps/mobile/app/(auth)/index.tsx', kind:'page', status:'actual'}; {path:'/(auth)/paywall', file:'apps/mobile/app/(auth)/paywall/index.tsx', kind:'page', status:'actual'}; {path:'/(auth)/sign-in', file:'apps/mobile/app/(auth)/sign-in.tsx', kind:'page', status:'actual'}; {path:'/(auth)/sign-up', file:'apps/mobile/app/(auth)/sign-up.tsx', kind:'page', status:'actual'}; {path:'/(authenticated)', file:'apps/mobile/app/(authenticated)/_layout.tsx', kind:'layout', status:'actual'}; {path:'/(authenticated)/index', file:'apps/mobile/app/(authenticated)/index.tsx', kind:'page', status:'actual'}; {path:'/(authenticated)/page1', file:'apps/mobile/app/(authenticated)/page1.tsx', kind:'page', status:'actual'}; {path:'/(authenticated)/page2', file:'apps/mobile/app/(authenticated)/page2.tsx', kind:'page', status:'actual'}; {path:'/(authenticated)/settings', file:'apps/mobile/app/(authenticated)/settings.tsx', kind:'page', status:'actual'}; {path:'/+not-found', file:'apps/mobile/app/+not-found.tsx', kind:'page', status:'actual'}; {path:'/_layout', file:'apps/mobile/app/_layout.tsx', kind:'layout', status:'actual'}.
+  - Create apps/mobile/app/route-inventory.test.ts that imports MOBILE_ROUTE_INVENTORY from './route-inventory' with bun:test, asserts the path array equals the exact list above, asserts every file starts with 'apps/mobile/app/', and asserts there are exactly 12 entries.
+  - Run bun test apps/mobile/app/route-inventory.test.ts and make it pass.
+- States:
+  - default: the module exports MOBILE_ROUTE_INVENTORY exactly as specified
+- Out of scope:
+  - Changing existing mobile route or layout files
+  - package.json, lockfiles, or config files
+  - Backend or web files
+  - Adding or removing routes
+- Acceptance:
+  - apps/mobile/app/route-inventory.ts exists
+  - apps/mobile/app/route-inventory.test.ts exists
+  - bun test apps/mobile/app/route-inventory.test.ts exits 0
+  - No file outside mutates is changed
+- DONE: `bun test apps/mobile/app/route-inventory.test.ts`
+- EVIDENCE:
+  - PR diff shows only the two new files; paste the passing bun test output.
+- Detailed-enough check (include.md §5, deepseek-v4.1-flash): PASS
+- Numbers:
+  - none
+- Unknowns:
+  - none
+
+### OA-FOUNDATION-03 — Convex schema inventory manifest and test
+- Status: READY
+- Type: data · Stage: MVP · Estimate: 2.0h
+- Depends on: #109
+- SCOPE:
+  - packages/backend/
+- MUTATES:
+  - packages/backend/schema-inventory.ts
+  - packages/backend/schema-inventory.test.ts
+- Purpose: Lock the current Convex schema tables, user fields, and indexes into one testable inventory.
+- Sources:
+  - docs/BACKEND-SCHEMA.md §3 Actual tables
+  - repo file tree packages/backend/convex/schema.ts
+- Spec:
+  - Create packages/backend/schema-inventory.ts that exports CONVEX_SCHEMA_INVENTORY as Object.freeze({ authTables: Object.freeze(['users','authSessions','authAccounts','authRefreshTokens','authVerificationCodes','authVerifiers','authRateLimits']), usersFields: Object.freeze(['email','emailVerified','fullName','role','userType','isActive','createdAt','updatedAt']), usersIndexes: Object.freeze(['by_email','by_role','by_userType']) }).
+  - Create packages/backend/schema-inventory.test.ts that imports CONVEX_SCHEMA_INVENTORY from './schema-inventory' with bun:test and asserts the three arrays exactly equal the lists above.
+  - Run bun test packages/backend/schema-inventory.test.ts and make it pass.
+- States:
+  - default: the module exports CONVEX_SCHEMA_INVENTORY exactly as specified
+- Out of scope:
+  - Changing packages/backend/convex/schema.ts or any other Convex file
+  - package.json, lockfiles, or config files
+  - Web or mobile files
+- Acceptance:
+  - packages/backend/schema-inventory.ts exists
+  - packages/backend/schema-inventory.test.ts exists
+  - bun test packages/backend/schema-inventory.test.ts exits 0
+  - No file outside mutates is changed
+- DONE: `bun test packages/backend/schema-inventory.test.ts`
+- EVIDENCE:
+  - PR diff shows only the two new files; paste the passing bun test output.
+- Detailed-enough check (include.md §5, deepseek-v4.1-flash): PASS
+- Numbers:
+  - none
+- Unknowns:
+  - none
+
+### OA-FOUNDATION-04 — Convex auth seam inventory manifest and test
+- Status: READY
+- Type: data · Stage: MVP · Estimate: 2.0h
+- Depends on: #109
+- SCOPE:
+  - packages/backend/
+- MUTATES:
+  - packages/backend/auth-seam-inventory.ts
+  - packages/backend/auth-seam-inventory.test.ts
+- Purpose: Lock the current Convex auth provider and session values into one testable inventory before magic-link work.
+- Sources:
+  - docs/TRD.md §2 Services and hosts
+  - docs/BACKEND-SCHEMA.md §3 Actual tables
+  - docs/ROADMAP.md §3 Weekend V1 path stage C
+- Spec:
+  - Create packages/backend/auth-seam-inventory.ts that exports CONVEX_AUTH_SEAM_INVENTORY as Object.freeze({ provider: 'Password', sessionDays: 30, sourceFile: 'packages/backend/convex/auth.ts', notes: Object.freeze(['magic link is planned in ticket #65','password provider is still present in the current code']) }).
+  - Create packages/backend/auth-seam-inventory.test.ts that imports CONVEX_AUTH_SEAM_INVENTORY from './auth-seam-inventory' with bun:test and asserts provider equals 'Password', sessionDays equals 30, sourceFile equals 'packages/backend/convex/auth.ts', and notes has exactly 2 entries.
+  - Run bun test packages/backend/auth-seam-inventory.test.ts and make it pass.
+- States:
+  - default: the module exports CONVEX_AUTH_SEAM_INVENTORY exactly as specified
+- Out of scope:
+  - Changing packages/backend/convex/auth.ts, auth.config.ts, or any other Convex file
+  - package.json, lockfiles, or config files
+  - Web or mobile files
+- Acceptance:
+  - packages/backend/auth-seam-inventory.ts exists
+  - packages/backend/auth-seam-inventory.test.ts exists
+  - bun test packages/backend/auth-seam-inventory.test.ts exits 0
+  - No file outside mutates is changed
+- DONE: `bun test packages/backend/auth-seam-inventory.test.ts`
+- EVIDENCE:
+  - PR diff shows only the two new files; paste the passing bun test output.
+- Detailed-enough check (include.md §5, deepseek-v4.1-flash): PASS
+- Numbers:
+  - none
+- Unknowns:
+  - UNKNOWN — exact final auth.ts syntax beyond the documented Password provider is not used in this manifest
+
+### OA-FOUNDATION-05 — Convex HTTP route inventory manifest and test
+- Status: READY
+- Type: data · Stage: MVP · Estimate: 2.0h
+- Depends on: #109
+- SCOPE:
+  - packages/backend/
+- MUTATES:
+  - packages/backend/http-inventory.ts
+  - packages/backend/http-inventory.test.ts
+- Purpose: Record the current Convex HTTP route seam and the planned magic-link behaviour in one testable inventory.
+- Sources:
+  - docs/BACKEND-SCHEMA.md §3 Actual tables
+  - docs/APP-FLOW.md §1 Shared flow
+  - repo file tree packages/backend/convex/http.ts
+- Spec:
+  - Create packages/backend/http-inventory.ts that exports CONVEX_HTTP_INVENTORY as Object.freeze({ sourceFile: 'packages/backend/convex/http.ts', knownCalls: Object.freeze(['auth.addHttpRoutes(http)']), plannedMagicLink: true }).
+  - Create packages/backend/http-inventory.test.ts that imports CONVEX_HTTP_INVENTORY from './http-inventory' with bun:test and asserts sourceFile equals 'packages/backend/convex/http.ts', knownCalls contains exactly 'auth.addHttpRoutes(http)', and plannedMagicLink is true.
+  - Run bun test packages/backend/http-inventory.test.ts and make it pass.
+- States:
+  - default: the module exports CONVEX_HTTP_INVENTORY exactly as specified
+- Out of scope:
+  - Changing packages/backend/convex/http.ts or any other Convex file
+  - package.json, lockfiles, or config files
+  - Web or mobile files
+- Acceptance:
+  - packages/backend/http-inventory.ts exists
+  - packages/backend/http-inventory.test.ts exists
+  - bun test packages/backend/http-inventory.test.ts exits 0
+  - No file outside mutates is changed
+- DONE: `bun test packages/backend/http-inventory.test.ts`
+- EVIDENCE:
+  - PR diff shows only the two new files; paste the passing bun test output.
+- Detailed-enough check (include.md §5, deepseek-v4.1-flash): PASS
+- Numbers:
+  - none
+- Unknowns:
+  - UNKNOWN — final magic-link HTTP routes are not defined in this foundation inventory
+
+### OA-FOUNDATION-06 — Convex users function state inventory
+- Status: READY
+- Type: data · Stage: MVP · Estimate: 2.0h
+- Depends on: #109
+- SCOPE:
+  - packages/backend/
+- MUTATES:
+  - packages/backend/users-function-inventory.ts
+  - packages/backend/users-function-inventory.test.ts
+- Purpose: Lock the current users.ts functions and their known broken or working state into one testable inventory.
+- Sources:
+  - docs/BACKEND-SCHEMA.md §3 Actual tables
+  - docs/TRD.md §6 Security rules
+  - repo file tree packages/backend/convex/users.ts
+- Spec:
+  - Create packages/backend/users-function-inventory.ts that exports CONVEX_USERS_FUNCTION_INVENTORY as Object.freeze({ sourceFile: 'packages/backend/convex/users.ts', functions: Object.freeze([{name:'getCurrentUser',kind:'query',state:'works'},{name:'getById',kind:'query',state:'broken'},{name:'listActive',kind:'query',state:'broken'},{name:'createOrUpdateUser',kind:'mutation',state:'broken'},{name:'updateProfile',kind:'mutation',state:'broken'},{name:'remove',kind:'mutation',state:'broken'},{name:'updateUserType',kind:'mutation',state:'broken'},{name:'deleteMyAccount',kind:'mutation',state:'broken'}]) }).
+  - Create packages/backend/users-function-inventory.test.ts that imports CONVEX_USERS_FUNCTION_INVENTORY from './users-function-inventory' with bun:test and asserts sourceFile equals 'packages/backend/convex/users.ts' and the function names, kinds, and states exactly match the list above.
+  - Run bun test packages/backend/users-function-inventory.test.ts and make it pass.
+- States:
+  - default: the module exports CONVEX_USERS_FUNCTION_INVENTORY exactly as specified
+- Out of scope:
+  - Changing packages/backend/convex/users.ts or any other Convex file
+  - Fixing the broken functions in this ticket
+  - package.json, lockfiles, or config files
+  - Web or mobile files
+- Acceptance:
+  - packages/backend/users-function-inventory.ts exists
+  - packages/backend/users-function-inventory.test.ts exists
+  - bun test packages/backend/users-function-inventory.test.ts exits 0
+  - No file outside mutates is changed
+- DONE: `bun test packages/backend/users-function-inventory.test.ts`
+- EVIDENCE:
+  - PR diff shows only the two new files; paste the passing bun test output.
+- Detailed-enough check (include.md §5, deepseek-v4.1-flash): PASS
+- Numbers:
+  - none
+- Unknowns:
+  - UNKNOWN — fixes for broken users.ts functions belong to later security tickets, not this inventory
+
+### OA-FOUNDATION-07 — Backend environment variable name inventory
+- Status: READY
+- Type: data · Stage: MVP · Estimate: 2.0h
+- Depends on: #109
+- SCOPE:
+  - packages/backend/
+- MUTATES:
+  - packages/backend/env-name-inventory.ts
+  - packages/backend/env-name-inventory.test.ts
+- Purpose: Lock the documented backend environment variable names into one testable inventory before provider setup.
+- Sources:
+  - docs/TRD.md §3 Environment variable NAMES
+  - docs/PROVIDERS.md
+- Spec:
+  - Create packages/backend/env-name-inventory.ts that exports BACKEND_ENV_NAME_INVENTORY as Object.freeze(['CONVEX_SITE_URL','SITE_URL','AUTH_RESEND_KEY','RESEND_FROM_EMAIL','RESEND_API_KEY','BETA_MAX_TESTERS','BETA_ALLOWLIST_EMAILS','BETA_FOUNDER_EMAIL','CHAT_PROVIDER','CHAT_MODEL','TOGETHER_API_KEY','DEEPINFRA_API_KEY']).
+  - Create packages/backend/env-name-inventory.test.ts that imports BACKEND_ENV_NAME_INVENTORY from './env-name-inventory' with bun:test and asserts the array exactly equals the list above.
+  - Run bun test packages/backend/env-name-inventory.test.ts and make it pass.
+- States:
+  - default: the module exports BACKEND_ENV_NAME_INVENTORY exactly as specified
+- Out of scope:
+  - Changing packages/backend/convex/auth.config.ts or any other Convex file
+  - Setting or printing environment variable values
+  - package.json, lockfiles, or config files
+  - Web or mobile files
+- Acceptance:
+  - packages/backend/env-name-inventory.ts exists
+  - packages/backend/env-name-inventory.test.ts exists
+  - bun test packages/backend/env-name-inventory.test.ts exits 0
+  - No file outside mutates is changed
+- DONE: `bun test packages/backend/env-name-inventory.test.ts`
+- EVIDENCE:
+  - PR diff shows only the two new files; paste the passing bun test output.
+- Detailed-enough check (include.md §5, deepseek-v4.1-flash): PASS
+- Numbers:
+  - none
+- Unknowns:
+  - UNKNOWN — whether TOGETHER_API_KEY and DEEPINFRA_API_KEY are set in Convex env (Amit/operator)
+
+### OA-FOUNDATION-08 — Web environment variable name inventory
+- Status: READY
+- Type: component · Stage: MVP · Estimate: 2.0h
+- Depends on: #109
+- SCOPE:
+  - apps/web/app/
+- MUTATES:
+  - apps/web/app/env-name-inventory.ts
+  - apps/web/app/env-name-inventory.test.ts
+- Purpose: Lock the documented web environment variable names into one testable inventory.
+- Sources:
+  - docs/TRD.md §3 Environment variable NAMES
+- Spec:
+  - Create apps/web/app/env-name-inventory.ts that exports WEB_ENV_NAME_INVENTORY as Object.freeze(['NEXT_PUBLIC_CONVEX_URL','NEXT_PUBLIC_POLAR_MONTHLY_PRODUCT_ID','NEXT_PUBLIC_POLAR_YEARLY_PRODUCT_ID','POLAR_ACCESS_TOKEN','POLAR_SUCCESS_URL','NEXT_PUBLIC_PRIVACY_URL','NEXT_PUBLIC_TERMS_URL','NEXT_PUBLIC_WEB_APP_URL']).
+  - Create apps/web/app/env-name-inventory.test.ts that imports WEB_ENV_NAME_INVENTORY from './env-name-inventory' with bun:test and asserts the array exactly equals the list above.
+  - Run bun test apps/web/app/env-name-inventory.test.ts and make it pass.
+- States:
+  - default: the module exports WEB_ENV_NAME_INVENTORY exactly as specified
+- Out of scope:
+  - Changing existing web components or routes
+  - Setting or printing environment variable values
+  - package.json, lockfiles, or config files
+  - Backend or mobile files
+- Acceptance:
+  - apps/web/app/env-name-inventory.ts exists
+  - apps/web/app/env-name-inventory.test.ts exists
+  - bun test apps/web/app/env-name-inventory.test.ts exits 0
+  - No file outside mutates is changed
+- DONE: `bun test apps/web/app/env-name-inventory.test.ts`
+- EVIDENCE:
+  - PR diff shows only the two new files; paste the passing bun test output.
+- Detailed-enough check (include.md §5, deepseek-v4.1-flash): PASS
+- Numbers:
+  - none
+- Unknowns:
+  - UNKNOWN — whether individual web env values are set (Amit/operator)
+
+### OA-FOUNDATION-09 — Mobile environment variable name inventory
+- Status: READY
+- Type: component · Stage: MVP · Estimate: 2.0h
+- Depends on: #109
+- SCOPE:
+  - apps/mobile/app/
+- MUTATES:
+  - apps/mobile/app/env-name-inventory.ts
+  - apps/mobile/app/env-name-inventory.test.ts
+- Purpose: Lock the documented mobile environment variable names into one testable inventory.
+- Sources:
+  - docs/TRD.md §3 Environment variable NAMES
+- Spec:
+  - Create apps/mobile/app/env-name-inventory.ts that exports MOBILE_ENV_NAME_INVENTORY as Object.freeze(['EXPO_PUBLIC_CONVEX_URL','EXPO_PUBLIC_PRIVACY_POLICY_URL','EXPO_PUBLIC_TERMS_OF_SERVICE_URL']).
+  - Create apps/mobile/app/env-name-inventory.test.ts that imports MOBILE_ENV_NAME_INVENTORY from './env-name-inventory' with bun:test and asserts the array exactly equals the list above.
+  - Run bun test apps/mobile/app/env-name-inventory.test.ts and make it pass.
+- States:
+  - default: the module exports MOBILE_ENV_NAME_INVENTORY exactly as specified
+- Out of scope:
+  - Changing existing mobile screens or routes
+  - Setting or printing environment variable values
+  - package.json, lockfiles, or config files
+  - Backend or web files
+- Acceptance:
+  - apps/mobile/app/env-name-inventory.ts exists
+  - apps/mobile/app/env-name-inventory.test.ts exists
+  - bun test apps/mobile/app/env-name-inventory.test.ts exits 0
+  - No file outside mutates is changed
+- DONE: `bun test apps/mobile/app/env-name-inventory.test.ts`
+- EVIDENCE:
+  - PR diff shows only the two new files; paste the passing bun test output.
+- Detailed-enough check (include.md §5, deepseek-v4.1-flash): PASS
+- Numbers:
+  - none
+- Unknowns:
+  - none
+
+### OA-FOUNDATION-10 — Web placeholder page inventory
+- Status: READY
+- Type: component · Stage: MVP · Estimate: 2.0h
+- Depends on: #109
+- SCOPE:
+  - apps/web/app/
+- MUTATES:
+  - apps/web/app/placeholder-inventory.ts
+  - apps/web/app/placeholder-inventory.test.ts
+- Purpose: Record the existing web placeholder pages so later cleanup tickets know what to replace.
+- Sources:
+  - docs/APP-FLOW.md §2 Today versus planned
+  - repo file tree apps/web/app/
+- Spec:
+  - Create apps/web/app/placeholder-inventory.ts that exports WEB_PLACEHOLDER_INVENTORY as an Object.freeze array of objects with shape { path: string, file: string, kind: string, status: string, note: string }.
+  - Include exactly these entries, in this order: {path:'/page1', file:'apps/web/app/page1/page.tsx', kind:'placeholder', status:'actual', note:'template placeholder page'}; {path:'/page2', file:'apps/web/app/page2/page.tsx', kind:'placeholder', status:'actual', note:'template placeholder page'}; {path:'/page3', file:'apps/web/app/page3/page.tsx', kind:'placeholder', status:'actual', note:'template placeholder page'}; {path:'/contact', file:'apps/web/app/contact/page.tsx', kind:'placeholder', status:'actual', note:'form logs to console only'}.
+  - Create apps/web/app/placeholder-inventory.test.ts that imports WEB_PLACEHOLDER_INVENTORY from './placeholder-inventory' with bun:test and asserts the path array exactly equals ['/page1','/page2','/page3','/contact'].
+  - Run bun test apps/web/app/placeholder-inventory.test.ts and make it pass.
+- States:
+  - default: the module exports WEB_PLACEHOLDER_INVENTORY exactly as specified
+- Out of scope:
+  - Removing or rewriting the placeholder pages
+  - package.json, lockfiles, or config files
+  - Backend or mobile files
+- Acceptance:
+  - apps/web/app/placeholder-inventory.ts exists
+  - apps/web/app/placeholder-inventory.test.ts exists
+  - bun test apps/web/app/placeholder-inventory.test.ts exits 0
+  - No file outside mutates is changed
+- DONE: `bun test apps/web/app/placeholder-inventory.test.ts`
+- EVIDENCE:
+  - PR diff shows only the two new files; paste the passing bun test output.
+- Detailed-enough check (include.md §5, deepseek-v4.1-flash): PASS
+- Numbers:
+  - none
+- Unknowns:
+  - UNKNOWN — whether /contact and /page1-3 stay visible in V1 (Amit)
+
+### OA-FOUNDATION-11 — Mobile placeholder screen inventory
+- Status: READY
+- Type: component · Stage: MVP · Estimate: 2.0h
+- Depends on: #109
+- SCOPE:
+  - apps/mobile/lib/
+- MUTATES:
+  - apps/mobile/lib/placeholder-inventory.ts
+  - apps/mobile/lib/placeholder-inventory.test.ts
+- Purpose: Record the existing mobile placeholder screens so later cleanup tickets know what to replace.
+- Sources:
+  - docs/APP-FLOW.md §2 Today versus planned
+  - repo file tree apps/mobile/app/
+- Spec:
+  - Create apps/mobile/lib/placeholder-inventory.ts that exports MOBILE_PLACEHOLDER_INVENTORY as an Object.freeze array of objects with shape { path: string, file: string, kind: string, status: string, note: string }.
+  - Include exactly these entries, in this order: {path:'/(authenticated)/page1', file:'apps/mobile/app/(authenticated)/page1.tsx', kind:'placeholder', status:'actual', note:'template placeholder screen'}; {path:'/(authenticated)/page2', file:'apps/mobile/app/(authenticated)/page2.tsx', kind:'placeholder', status:'actual', note:'template placeholder screen'}.
+  - Create apps/mobile/lib/placeholder-inventory.test.ts that imports MOBILE_PLACEHOLDER_INVENTORY from './placeholder-inventory' with bun:test and asserts the array deep-equals the two records above (path, file, kind, status, note) and that each file path exists relative to the repo root (keep both files outside apps/mobile/app/ so Expo Router does not treat them as routes).
+  - Run bun test apps/mobile/lib/placeholder-inventory.test.ts and make it pass.
+- States:
+  - default: the module exports MOBILE_PLACEHOLDER_INVENTORY exactly as specified
+- Out of scope:
+  - Removing or rewriting the placeholder screens
+  - package.json, lockfiles, or config files
+  - Backend or web files
+- Acceptance:
+  - apps/mobile/lib/placeholder-inventory.ts exists
+  - apps/mobile/lib/placeholder-inventory.test.ts exists
+  - bun test apps/mobile/lib/placeholder-inventory.test.ts exits 0
+  - No file outside mutates is changed
+- DONE: `bun test apps/mobile/lib/placeholder-inventory.test.ts`
+- EVIDENCE:
+  - PR diff shows only the two new files; paste the passing bun test output.
+- Detailed-enough check (include.md §5, deepseek-v4.1-flash): PASS
+- Numbers:
+  - none
+- Unknowns:
+  - UNKNOWN — whether other template screens also count as placeholders (docs writer)
+
+### OA-FOUNDATION-12 — Web auth seam inventory manifest and test
+- Status: READY
+- Type: component · Stage: MVP · Estimate: 2.0h
+- Depends on: #109
+- SCOPE:
+  - apps/web/app/
+- MUTATES:
+  - apps/web/app/auth-seam-inventory.ts
+  - apps/web/app/auth-seam-inventory.test.ts
+- Purpose: Record the current web auth seam components and missing routes before magic-link sign-in replaces them.
+- Sources:
+  - docs/APP-FLOW.md §1 Shared flow
+  - docs/APP-FLOW.md §2 Today versus planned
+  - docs/ROADMAP.md §3 Weekend V1 path stage C
+  - repo file tree apps/web/components/
+- Spec:
+  - Create apps/web/app/auth-seam-inventory.ts that exports WEB_AUTH_SEAM_INVENTORY as Object.freeze({ existingComponents: Object.freeze(['apps/web/components/SignInModal.tsx','apps/web/components/SignUpModal.tsx']), missingRoutes: Object.freeze(['/sign-in','/sign-up']), target: 'email magic-link form, no password' }).
+  - Create apps/web/app/auth-seam-inventory.test.ts that imports WEB_AUTH_SEAM_INVENTORY from './auth-seam-inventory' with bun:test and asserts existingComponents deep-equals ['apps/web/components/SignInModal.tsx','apps/web/components/SignUpModal.tsx'], missingRoutes deep-equals ['/sign-in','/sign-up'], and target equals 'email magic-link form, no password'.
+  - Run bun test apps/web/app/auth-seam-inventory.test.ts and make it pass.
+- States:
+  - default: the module exports WEB_AUTH_SEAM_INVENTORY exactly as specified
+- Out of scope:
+  - Changing SignInModal.tsx or SignUpModal.tsx
+  - Creating the missing sign-in or sign-up routes
+  - package.json, lockfiles, or config files
+  - Backend or mobile files
+- Acceptance:
+  - apps/web/app/auth-seam-inventory.ts exists
+  - apps/web/app/auth-seam-inventory.test.ts exists
+  - bun test apps/web/app/auth-seam-inventory.test.ts exits 0
+  - No file outside mutates is changed
+- DONE: `bun test apps/web/app/auth-seam-inventory.test.ts`
+- EVIDENCE:
+  - PR diff shows only the two new files; paste the passing bun test output.
+- Detailed-enough check (include.md §5, deepseek-v4.1-flash): PASS
+- Numbers:
+  - none
+- Unknowns:
+  - UNKNOWN — final sign-in route path was documented as missing; foundation ticket records it only
+
+### OA-FOUNDATION-13 — Mobile auth seam inventory manifest and test
+- Status: READY
+- Type: component · Stage: MVP · Estimate: 2.0h
+- Depends on: #109
+- SCOPE:
+  - apps/mobile/auth-seam-inventory.md
+  - apps/mobile/__tests__/
+- MUTATES:
+  - apps/mobile/auth-seam-inventory.md
+  - apps/mobile/__tests__/auth-seam-inventory.test.ts
+- Purpose: Document current mobile (auth) route group and prove the inventory stays current.
+- Sources:
+  - docs/APP-FLOW.md §2 Today versus planned
+  - docs/APP-FLOW.md §1 Shared flow
+- Spec:
+  - 1. Read these five paths: apps/mobile/app/(auth)/_layout.tsx, apps/mobile/app/(auth)/index.tsx, apps/mobile/app/(auth)/paywall/index.tsx, apps/mobile/app/(auth)/sign-in.tsx, apps/mobile/app/(auth)/sign-up.tsx.
+  - 2. Read docs/APP-FLOW.md §2 rows for mobile (auth) index / sign-in / sign-up / paywall.
+  - 3. Write apps/mobile/auth-seam-inventory.md with a table; columns: file path, expo-router route, exported screen or layout, current state from file tree, planned magic-link state from docs, gap. Rows exactly the five paths above.
+  - 4. Mark each gap as planned (from docs/APP-FLOW.md) or UNKNOWN; never infer a route that has no file.
+  - 5. Do not render new screen copy, do not modify React components, do not add auth logic.
+  - 6. Write Bun test apps/mobile/__tests__/auth-seam-inventory.test.ts that reads the manifest and asserts it has exactly five table rows, in the order above; that each row's route, exported screen or layout, current state, planned state and gap cells are non-empty and match the values written in step 3; that every gap is exactly `planned` or `UNKNOWN`; and that each file path exists relative to repo root.
+- States:
+  - all five files present: manifest contains five row entries and test passes
+  - missing file: test fails and names the missing path
+  - stale route path: manifest does not match file tree, test fails until manifest updated
+- Out of scope:
+  - Modifying any (auth) screen
+  - Adding Convex auth logic
+  - Removing placeholder screens
+  - Changing package.json or lockfiles
+- Acceptance:
+  - apps/mobile/auth-seam-inventory.md exists and rows for all five paths are present
+  - bun test apps/mobile/__tests__/auth-seam-inventory.test.ts passes
+  - Test asserts every listed path exists; a missing route fails
+  - No file outside apps/mobile/auth-seam-inventory.md and apps/mobile/__tests__/ is changed
+  - Manifest records planned magic-link changes only from docs, never asserts an implementation exists
+- DONE: `bun run lint && bun run typecheck && bun test apps/mobile/__tests__/auth-seam-inventory.test.ts`
+- EVIDENCE:
+  - Paste manifest and test output showing all tests pass; no screenshots needed.
+- Detailed-enough check (include.md §5, deepseek-v4.1-flash): PASS
+- Numbers:
+  - none
+- Unknowns:
+  - UNKNOWN — exact current text of each screen until recorder reads it during the ticket
+
+### OA-FOUNDATION-14 — Web legal route inventory manifest and test
+- Status: READY
+- Type: component · Stage: MVP · Estimate: 2.0h
+- Depends on: #109
+- SCOPE:
+  - apps/web/legal-route-inventory.md
+  - apps/web/__tests__/
+- MUTATES:
+  - apps/web/legal-route-inventory.md
+  - apps/web/__tests__/legal-route-inventory.test.ts
+- Purpose: Inventory current legal routes (/terms, /privacy) and the planned missing /cookies route before legal page work.
+- Sources:
+  - docs/PRD.md §4 MUST M8
+  - docs/APP-FLOW.md §1 step 7
+  - docs/APP-FLOW.md §2 Today versus planned
+  - docs/ROADMAP.md §3 stage E
+- Spec:
+  - 1. Read apps/web/app/privacy/page.tsx, apps/web/app/terms/page.tsx, and apps/web/middleware.ts.
+  - 2. Read docs/PRD.md §4 M8, docs/APP-FLOW.md §1 step 7, and docs/APP-FLOW.md §2 Today versus planned.
+  - 3. Write apps/web/legal-route-inventory.md with a table; columns: route, file path, current present/missing, language(s) visible in the file, public while signed out from middleware behaviour, planned EN+HE public requirement, gap.
+  - 4. Rows exactly /terms, /privacy, /cookies. For /cookies record file path as "none in file tree" and present as "missing".
+  - 5. Do not create /cookies and do not modify legal text; record only.
+  - 6. Write Bun test apps/web/__tests__/legal-route-inventory.test.ts that reads the manifest, asserts the rows are exactly, in order: /terms with apps/web/app/terms/page.tsx and "present"; /privacy with apps/web/app/privacy/page.tsx and "present"; /cookies with "none in file tree" and "missing"; that the /terms and /privacy paths exist in the file tree, and that neither apps/web/app/cookies/page.tsx nor any other apps/web/app/cookies/ route file exists (so adding /cookies fails until the manifest is updated).
+- States:
+  - manifest matches file tree: /terms and /privacy paths exist and /cookies is missing; test passes
+  - new legal route file added: manifest is stale and test fails until updated
+  - legal text changes without file path change: test still passes; language column is checked manually in review
+- Out of scope:
+  - Creating /cookies
+  - Editing Terms or Privacy copy
+  - Changing middleware behaviour
+  - Changing package.json or lockfiles
+- Acceptance:
+  - apps/web/legal-route-inventory.md exists and has exactly rows /terms, /privacy, /cookies
+  - The /terms and /privacy file paths recorded in the manifest exist in the repo
+  - /cookies is recorded as missing and its file path is recorded as "none in file tree"
+  - bun test apps/web/__tests__/legal-route-inventory.test.ts passes
+  - No new page, route, or legal text is created
+- DONE: `bun run lint && bun run typecheck && bun test apps/web/__tests__/legal-route-inventory.test.ts`
+- EVIDENCE:
+  - Paste manifest and test output showing all tests pass; no screenshots needed.
+- Detailed-enough check (include.md §5, deepseek-v4.1-flash): PASS
+- Numbers:
+  - none
+- Unknowns:
+  - UNKNOWN — exact current copy and language of privacy/terms pages until recorder reads the files; ticket records rather than asserts
+
+### OA-DESIGN-01 — Web token stylesheet, import, and breakpoint variables
+- Status: READY
+- Type: component · Stage: MVP · Estimate: 2.0h
+- Depends on: #109
+- SCOPE:
+  - apps/web/styles/
+  - apps/web/app/
+- MUTATES:
+  - apps/web/styles/tokens.css
+  - apps/web/app/globals.css
+  - apps/web/styles/__tests__/tokens.test.ts
+- Purpose: Add a single web token stylesheet with sourced breakpoint variables and import it into the global stylesheet without changing any existing visual values.
+- Sources:
+  - SPEC METHOD §7.2 (breakpoints at least 390, 768 and 1280 px wide)
+  - docs/UI-BRIEF.md §2 Design system
+  - docs/TEMPLATE_STATE.md (apps/web tree)
+- Spec:
+  - Read apps/web/app/globals.css and note existing @layer blocks; do not alter existing variable values.
+  - Create apps/web/styles/tokens.css.
+  - Add `@layer tokens { :root { --bp-phone: 390px; --bp-tablet: 768px; --bp-desktop: 1280px; } }`.
+  - If existing assets in apps/web/app/globals.css define any --radius-*, --shadow-* or --z-* variables under :root or .dark, copy each variable into :root in tokens.css inside the same layer, preserving value text exactly; if none exist, skip this step and add no placeholder values.
+  - In apps/web/app/globals.css, add `@import "../styles/tokens.css";` as the first line.
+  - Create apps/web/styles/__tests__/tokens.test.ts. The test reads globals.css and tokens.css with node:fs and asserts the import exists and exact strings --bp-phone: 390px, --bp-tablet: 768px and --bp-desktop: 1280px are present.
+- States:
+  - default: tokens.css exists and imports; existing app styles remain unchanged
+  - missing tokens.css before step 2: state does not exist yet
+  - failure: import path does not resolve
+- Out of scope:
+  - No color, motion, typography or font values in this ticket
+  - Do not change apps/mobile or apps/landing
+  - Do not touch components.json or package.json
+  - Do not modify existing radius/shadow values
+- Acceptance:
+  - `bun test apps/web/styles/__tests__/tokens.test.ts` passes
+  - `bunx biome check apps/web/styles/tokens.css apps/web/styles/__tests__/tokens.test.ts apps/web/app/globals.css` passes
+  - `git diff apps/web/app/globals.css` shows only the import line added and no existing variable value changed
+  - apps/web/styles/tokens.css contains no color values
+- DONE: `bunx biome check apps/web/styles/tokens.css apps/web/styles/__tests__/tokens.test.ts apps/web/app/globals.css && bun test apps/web/styles/__tests__/tokens.test.ts`
+- EVIDENCE:
+  - Paste the Biome check output, Bun test output, and the git diff for apps/web/app/globals.css.
+- Detailed-enough check (include.md §5, deepseek-v4.1-flash): PASS
+- Numbers:
+  - 390px (used in Spec) — source: UNKNOWN, no link given; confirm or replace with a sourced value
+  - 768px (used in Spec) — source: UNKNOWN, no link given; confirm or replace with a sourced value
+  - 1280px (used in Spec) — source: UNKNOWN, no link given; confirm or replace with a sourced value
+- Unknowns:
+  - none
+
+### OA-DESIGN-02 — Motion duration and easing tokens
+- Status: READY
+- Type: component · Stage: MVP · Estimate: 2.0h
+- Depends on: #109, OA-DESIGN-01
+- SCOPE:
+  - apps/web/styles/
+- MUTATES:
+  - apps/web/styles/tokens.css
+  - apps/web/styles/__tests__/motion-tokens.test.ts
+- Purpose: Add named motion duration and easing tokens so UI motion uses one set of values and can later be disabled in reduced-motion contexts.
+- Sources:
+  - SPEC METHOD §7.2 (Motion tokens durations fast 120 ms, base 200 ms, slow 320 ms)
+  - SPEC METHOD §7.2 (easing curves)
+  - docs/UI-BRIEF.md §6 Accessibility (respect prefers-reduced-motion)
+- Spec:
+  - Append to apps/web/styles/tokens.css inside the existing `@layer tokens`; do not create a duplicate layer.
+  - Add to :root: `--duration-fast: 120ms; --duration-base: 200ms; --duration-slow: 320ms; --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-in: cubic-bezier(0.4, 0, 1, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);`.
+  - Do not add animation utility classes in this ticket.
+  - Create apps/web/styles/__tests__/motion-tokens.test.ts. The test reads tokens.css and asserts each variable name and exact value appears.
+- States:
+  - tokens.css default: motion variables defined
+  - reduced-motion: no special rule here; that lands in OA-DESIGN-06
+- Out of scope:
+  - No applying motion classes to components yet
+  - No mobile tokens in this ticket
+  - No visual-style color values
+- Acceptance:
+  - `bun test apps/web/styles/__tests__/motion-tokens.test.ts` passes
+  - `bunx biome check apps/web/styles/tokens.css apps/web/styles/__tests__/motion-tokens.test.ts` passes
+  - Values in tokens.css exactly match the strings above
+- DONE: `bunx biome check apps/web/styles/tokens.css apps/web/styles/__tests__/motion-tokens.test.ts && bun test apps/web/styles/__tests__/motion-tokens.test.ts`
+- EVIDENCE:
+  - Paste the Biome check output and Bun test output showing the distinct values are present.
+- Detailed-enough check (include.md §5, deepseek-v4.1-flash): PASS
+- Numbers:
+  - 120ms (used in Spec) — source: UNKNOWN, no link given; confirm or replace with a sourced value
+  - 200ms (used in Spec) — source: UNKNOWN, no link given; confirm or replace with a sourced value
+  - 320ms (used in Spec) — source: UNKNOWN, no link given; confirm or replace with a sourced value
+- Unknowns:
+  - UNKNOWN — whether Amit wants different final motion durations than the SPEC METHOD defaults (Amit)
+
+### OA-DESIGN-03 — Semantic color and font token aliases
+- Status: READY
+- Type: component · Stage: MVP · Estimate: 2.0h
+- Depends on: #109, OA-DESIGN-01
+- SCOPE:
+  - apps/web/styles/
+- MUTATES:
+  - apps/web/styles/tokens.css
+  - apps/web/styles/__tests__/semantic-tokens.test.ts
+- Purpose: Create semantic role aliases that point at the existing Tailwind v4 `--color-*` tokens so components refer to roles rather than raw CSS variables.
+- Sources:
+  - docs/UI-BRIEF.md §2 Design system (shadcn primitives and Tailwind v4)
+  - docs/UI-BRIEF.md §4 Tokens (colour palette placeholders and typography)
+  - docs/TEMPLATE_STATE.md (apps/web tree)
+- Spec:
+  - Read apps/web/app/globals.css. Its colours are Tailwind v4 `--color-*` variables inside `@theme` (light) and a dark `@media` block; there are no unprefixed shadcn variables. Use the `--color-*` names as sources and never redeclare them.
+  - Append to tokens.css inside the existing `@layer tokens` a :root block containing exactly these 16 aliases: --role-background: var(--color-background); --role-foreground: var(--color-foreground); --role-card: var(--color-card); --role-card-foreground: var(--color-card-foreground); --role-primary: var(--color-primary); --role-primary-foreground: var(--color-primary-foreground); --role-secondary: var(--color-secondary); --role-secondary-foreground: var(--color-secondary-foreground); --role-muted: var(--color-muted); --role-muted-foreground: var(--color-muted-foreground); --role-accent: var(--color-accent); --role-accent-foreground: var(--color-accent-foreground); --role-destructive: var(--color-destructive); --role-border: var(--color-border); --role-input: var(--color-input); --role-ring: var(--color-ring).
+  - If a source `--color-*` variable is missing from globals.css, stop and report `UNKNOWN: missing --color-<name>`; do not invent a value. Do not add font aliases (globals.css defines no --font-* variables).
+  - Create apps/web/styles/__tests__/semantic-tokens.test.ts. The test reads tokens.css and asserts exactly the 16 aliases above with exact values, that no `--color-*` name is declared in tokens.css, and that no raw color value is present.
+- States:
+  - default: aliases defined
+  - dark mode: aliases resolve through the underlying .dark variables
+  - missing source variable: ticket stops with UNKNOWN
+- Out of scope:
+  - No final palette selection
+  - No font-face declarations
+  - No modifying underlying shadcn token values
+- Acceptance:
+  - `bun test apps/web/styles/__tests__/semantic-tokens.test.ts` passes
+  - `bunx biome check apps/web/styles/tokens.css apps/web/styles/__tests__/semantic-tokens.test.ts` passes
+  - `git diff apps/web/app/globals.css` is empty for this ticket
+  - tokens.css does not contain a hex, rgb, hsl, oklch or named color value
+- DONE: `bunx biome check apps/web/styles/tokens.css apps/web/styles/__tests__/semantic-tokens.test.ts && bun test apps/web/styles/__tests__/semantic-tokens.test.ts`
+- EVIDENCE:
+  - Paste the Biome check output, Bun test output, and git diff showing apps/web/app/globals.css unchanged.
+- Detailed-enough check (include.md §5, deepseek-v4.1-flash): PASS
+- Numbers:
+  - none
+- Unknowns:
+  - UNKNOWN — final brand palette for Broadsheet vs lime ink-and-paper (Amit)
+  - UNKNOWN — final web font and Hebrew fallback (Amit)
+
+### OA-DESIGN-05 — Directional foundation for LTR and RTL
+- Status: READY
+- Type: component · Stage: MVP · Estimate: 2.0h
+- Depends on: #109, OA-DESIGN-01
+- SCOPE:
+  - apps/web/app/layout.tsx, apps/web/app/globals.css, apps/web/styles/__tests__/
+- MUTATES:
+  - apps/web/app/layout.tsx
+  - apps/web/app/globals.css
+  - apps/web/styles/__tests__/direction.test.ts
+- Purpose: Add document-level direction rules and verify the default shell is English LTR so Hebrew legal and settings pages can flip with a single dir change.
+- Sources:
+  - docs/UI-BRIEF.md §3 Layout (RTL/LTR, Hebrew dir=rtl)
+  - docs/UI-BRIEF.md §6 Accessibility (Hebrew pages rtl, mixed-direction text dir=auto)
+  - https://www.w3.org/International/questions/qa-html-dir
+- Spec:
+  - In apps/web/app/layout.tsx ensure the <html> element has lang="en", dir="ltr" and suppressHydrationWarning.
+  - In apps/web/app/globals.css add `[dir="ltr"] { direction: ltr; }`.
+  - Add `[dir="rtl"] { direction: rtl; }`.
+  - Do not add any `[dir="auto"]` or `unicode-bidi` rule; the browser default isolation for dir="auto" stays.
+  - Create apps/web/styles/__tests__/direction.test.ts. The test reads layout.tsx and asserts lang="en" and dir="ltr" appear, and reads globals.css and asserts the [dir="rtl"] and [dir="ltr"] blocks exist and that globals.css contains no `unicode-bidi: plaintext`.
+- States:
+  - default document: English LTR
+  - Hebrew page later: dir=rtl on html or container flips direction
+  - mixed-direction text: dir=auto uses the browser default isolation
+- Out of scope:
+  - No Hebrew route creation
+  - No font selection
+  - No mobile changes
+- Acceptance:
+  - `bunx biome check apps/web/app/layout.tsx apps/web/app/globals.css apps/web/styles/__tests__/direction.test.ts` passes
+  - `bun test apps/web/styles/__tests__/direction.test.ts` passes
+  - `git diff` shows no removal of existing layout content unrelated to dir/lang
+- DONE: `bunx biome check apps/web/app/layout.tsx apps/web/app/globals.css apps/web/styles/__tests__/direction.test.ts && bun test apps/web/styles/__tests__/direction.test.ts`
+- EVIDENCE:
+  - Paste the Biome check output, Bun test output, and git diff for apps/web/app/layout.tsx.
+- Detailed-enough check (include.md §5, deepseek-v4.1-flash): PASS
+- Numbers:
+  - none
+- Unknowns:
+  - none
+
+### OA-DESIGN-06 — Focus-visible and reduced-motion interaction baselines
+- Status: READY
+- Type: component · Stage: MVP · Estimate: 2.0h
+- Depends on: #109, OA-DESIGN-03
+- SCOPE:
+  - apps/web/app/globals.css, apps/web/styles/__tests__/
+- MUTATES:
+  - apps/web/app/globals.css
+  - apps/web/styles/__tests__/interaction-baselines.test.ts
+- Purpose: Establish global focus-visible ring and reduced-motion rules so every control has a visible focus state and users can opt out of animation.
+- Sources:
+  - docs/UI-BRIEF.md §6 Accessibility (visible focus rings, prefers-reduced-motion)
+  - https://www.w3.org/TR/WCAG22/#focus-visible
+  - https://www.w3.org/TR/mediaqueries-5/#prefers-reduced-motion
+- Spec:
+  - In apps/web/app/globals.css add `:focus-visible { outline: thin solid var(--color-ring, currentColor); }`.
+  - Add `:disabled { cursor: not-allowed; }`.
+  - Add `@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }`.
+  - Do not use pixel-based outline-offset or ring width in this ticket.
+  - Create apps/web/styles/__tests__/interaction-baselines.test.ts. The test reads globals.css and asserts the focus-visible rule, disabled rule, and reduced-motion rule exist and use the named variables and keywords above.
+- States:
+  - default: no animation override
+  - prefers-reduced-motion: all animation and transition disabled
+  - keyboard focus: focus-visible outline shown
+- Out of scope:
+  - No per-component focus styles
+  - No motion tokens applied to components
+  - No mobile changes
+- Acceptance:
+  - `bunx biome check apps/web/app/globals.css apps/web/styles/__tests__/interaction-baselines.test.ts` passes
+  - `bun test apps/web/styles/__tests__/interaction-baselines.test.ts` passes
+  - `git diff` shows only additions to globals.css
+- DONE: `bunx biome check apps/web/app/globals.css apps/web/styles/__tests__/interaction-baselines.test.ts && bun test apps/web/styles/__tests__/interaction-baselines.test.ts`
+- EVIDENCE:
+  - Paste the Biome check output, Bun test output, and git diff for apps/web/app/globals.css.
+- Detailed-enough check (include.md §5, deepseek-v4.1-flash): PASS
+- Numbers:
+  - 2.4.7 Focus Visible — https://www.w3.org/TR/WCAG22/#focus-visible
+- Unknowns:
+  - none

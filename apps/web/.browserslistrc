@@ -1,0 +1,9 @@
+# The Noir screens use color-mix(), individual transform properties and logical
+# insets on vertical text. These are the first browser versions with all three,
+# so the CSS ships as written instead of being rewritten for older engines
+# (a rewrite moves the vertical outline word on every screen).
+chrome >= 111
+edge >= 111
+firefox >= 113
+safari >= 16.4
+ios_saf >= 16.4

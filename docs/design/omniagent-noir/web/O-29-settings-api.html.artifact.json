@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "web/O-29-settings-api.html",
+  "entry": "web/O-29-settings-api.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-09T14:37:28.037Z",
+  "updatedAt": "2026-11-09T14:37:28.037Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

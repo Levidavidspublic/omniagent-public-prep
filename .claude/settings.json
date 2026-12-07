@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(.env*)",
+      "Read(**/.env*)",
+      "Bash(git push * integration)",
+      "Bash(git push * integration *)",
+      "Bash(git push *HEAD:integration)",
+      "Bash(git push *HEAD:integration *)",
+      "Bash(git push * refs/heads/integration)",
+      "Bash(git push * refs/heads/integration *)",
+      "PowerShell(git push * integration)",
+      "PowerShell(git push * integration *)",
+      "PowerShell(git push *HEAD:integration)",
+      "PowerShell(git push *HEAD:integration *)",
+      "PowerShell(git push * refs/heads/integration)",
+      "PowerShell(git push * refs/heads/integration *)"
+    ]
+  }
+}

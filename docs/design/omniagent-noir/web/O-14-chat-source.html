@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<!-- ART: painting-card-catalogue.jpg | layer: background | motion: Ken Burns 18s + pointer/scroll parallax (painting 3px, outline word 7px, blind stripes 12px), all still under prefers-reduced-motion -->
+<html lang="en" dir="ltr" class="no-js">
+<head><script>window.__OD_ID="O-14";window.__ODQS=location.search||"";window.__OD_FILES={"O-01":"O-01-landing.html","O-02":"O-02-terms.html","O-03":"O-03-privacy.html","O-04":"O-04-cookies.html","O-05":"O-05-sign-in.html","O-06":"O-06-check-email.html","O-07":"O-07-auth-callback.html","O-08":"O-08-waiting.html","O-09":"O-09-welcome.html","O-10":"O-10-verify-age.html","O-11":"O-11-uncensored.html","O-12":"O-12-app.html","O-13":"O-13-chat.html","O-14":"O-14-chat-source.html","O-15":"O-15-research.html","O-16":"O-16-research-report.html","O-17":"O-17-council.html","O-18":"O-18-discover.html","O-19":"O-19-personas-companion.html","O-20":"O-20-chat-memory.html","O-21":"O-21-voice.html","O-22":"O-22-settings.html","O-23":"O-23-plans.html","O-24":"O-24-checkout.html","O-25":"O-25-404.html","O-26":"O-26-admin.html","O-27":"O-27-admin-grants.html","O-28":"O-28-admin-blocks.html","O-29":"O-29-settings-api.html","O-30":"O-30-api.html","O-31":"O-31-studio.html","O-32":"O-32-chat-table.html","O-33":"O-33-photos.html","O-34":"O-34-video.html","O-35":"O-35-drama.html","O-36":"O-36-drama-new.html","O-37":"O-37-notebooks.html","O-38":"O-38-capabilities.html","O-39":"O-39-settings-providers.html","O-40":"O-40-creators.html","O-41":"O-41-live.html","O-42":"O-42-renders.html","O-43":"O-43-provenance.html","O-44":"O-44-report.html","O-45":"O-45-dramas.html","O-46":"O-46-comics.html","O-47":"O-47-home.html","O-48":"O-48-pricing.html","O-49":"O-49-compare.html","O-50":"O-50-about.html","O-51":"O-51-faq.html","O-52":"O-52-changelog.html","O-53":"O-53-trust.html","O-54":"O-54-for-creators.html","O-55":"O-55-contact.html","O-56":"O-56-dashboard.html","O-57":"O-57-usage.html","O-58":"O-58-settings-security.html","O-59":"O-59-checkout-failed.html","O-60":"O-60-upgrade.html","O-61":"O-61-trial-ending.html","O-62":"O-62-admin-overview.html","O-63":"O-63-admin-seats-demo-seat.html","O-64":"O-64-500.html","O-65":"O-65-offline.html","O-66":"O-66-maintenance.html","O-67":"O-67-rate-limited.html"};
+(function(){function nav(id,q){var f=window.__OD_FILES[id];if(!f)return;var s=f;if(q){s+=((s.indexOf("?")<0)?"?":"&")+q;}location.href=s;}
+window.__odnav=nav;
+document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("[data-open-index]"):null;if(b){e.preventDefault();if(window.parent!==window){window.parent.postMessage({od:"index"},"*");}else{location.href="index.html";}return;}var a=e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href")||"";if(h.indexOf("#od:")===0){e.preventDefault();var r=h.slice(4),i=r.indexOf("?");nav(i<0?r:r.slice(0,i),i<0?"":r.slice(i+1));}},true);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniAgent · Source card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Frank+Ruhl+Libre:wght@400;500;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* OmniAgent "Noir Edition" — Open Design token contract (od-design-system-project/v1).
+ * Every shared schema token (A1 + A2 + B-slot) is declared. Brand extras live in DESIGN.md §12.
+ * Ground truth: reference/omniagent-coming-soon-reference-v6.html (8 Nov 2026). */
+:root {
+  /* Surface — warm newspaper paper */
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --surface-warm: #f2efe8;
+
+  /* Foreground — ink */
+  --fg: #111111;
+  --fg-2: #2b2b2b;
+  --muted: #4a4a4a;
+  --meta: #6b6b6b;
+
+  /* Border — hairlines; strong rules use var(--fg) */
+  --border: rgba(17, 17, 17, 0.14);
+  --border-soft: rgba(17, 17, 17, 0.08);
+
+  /* Accent — smoky rose, max 2 visible uses per screen */
+  --accent: #a3445f;
+  --accent-on: #ffffff;
+  --accent-hover: color-mix(in oklab, var(--accent), black 8%);
+  --accent-active: color-mix(in oklab, var(--accent), black 14%);
+
+  /* Semantic — muted, print-like */
+  --success: #2f7d4f;
+  --warn: #b7791f;
+  --danger: #b42318;
+
+  /* Typography — fonts (Google Fonts: Instrument Serif, Frank Ruhl Libre, IBM Plex Sans Hebrew, IBM Plex Mono) */
+  --font-display: "Instrument Serif", "Frank Ruhl Libre", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans Hebrew", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+
+  /* Typography — scale */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 17px;
+  --text-lg: 20px;
+  --text-xl: 26px;
+  --text-2xl: 44px;
+  --text-3xl: 64px;
+  --text-4xl: 92px;
+  --leading-body: 1.6;
+  --leading-tight: 0.95;
+  --tracking-display: -0.015em;
+
+  /* Spacing — 4pt */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --section-y-desktop: 72px;
+  --section-y-tablet: 56px;
+  --section-y-phone: 48px;
+
+  /* Radius — plates sm, inputs/answer cards md, glass lg, buttons pill */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  /* Elevation — flat print, ring, and frosted glass */
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1px var(--border);
+  --elev-raised: inset 0 1px 0 #ffffff, 0 1px 0 rgba(0, 0, 0, 0.04), 0 22px 50px rgba(17, 17, 17, 0.12);
+
+  /* Focus — paper gap + rose ring, visible on paper and on ink */
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+
+  /* Motion — one reveal curve (Prestige-style); reveal duration 1000ms lives in DESIGN.md §12 */
+  --motion-fast: 180ms;
+  --motion-base: 320ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --container-max: 1240px;
+  --container-gutter-desktop: 40px;
+  --container-gutter-tablet: 24px;
+  --container-gutter-phone: 20px;
+}
+
+/* Page-level extras (DESIGN.md §12). Not part of the shared token contract, so they live here, not in tokens.css. */
+:root{
+  --noise:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjg1IiBudW1PY3RhdmVzPSIzIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PGZlQ29sb3JNYXRyaXggdmFsdWVzPSIwIDAgMCAwIDAgIDAgMCAwIDAgMCAgMCAwIDAgMCAwICAwIDAgMCAuNTUgMCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNuKSIvPjwvc3ZnPg==);
+  --canvas:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNjAiIGhlaWdodD0iMjYwIj48ZmlsdGVyIGlkPSJjIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjU1IC4wNyIgbnVtT2N0YXZlcz0iNCIgc2VlZD0iNyIvPjxmZUNvbG9yTWF0cml4IHZhbHVlcz0iMCAwIDAgMCAuNSAgMCAwIDAgMCAuNSAgMCAwIDAgMCAuNSAgMCAwIDAgMS4xIC0uMjUiLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjYykiLz48L3N2Zz4=);
+  --ease-slink:cubic-bezier(.34,1.56,.64,1);
+  --reveal-duration:1000ms;
+  --rose-tint:color-mix(in oklab,var(--accent) 7%,transparent);
+  --ink-shadow:8px 8px 0 var(--fg);
+  --glass-fill:color-mix(in oklab,var(--surface) 55%,transparent);
+  --glass-edge:color-mix(in oklab,var(--surface) 90%,transparent);
+  --halftone:radial-gradient(color-mix(in oklab,var(--fg) 16%,transparent) 1px,transparent 1.6px);
+}
+html[lang=he]{--font-display:"Frank Ruhl Libre",Georgia,serif}
+
+.delay-1{--d:.15s}.delay-2{--d:.3s}.delay-3{--d:.45s}
+
+/* S03 · Sign in */
+.auth{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,420px);gap:var(--space-12);align-items:center;padding:var(--section-y-desktop) var(--container-gutter-desktop)}
+.auth__card{padding:var(--space-8);max-width:520px}
+.auth__bg{position:absolute;inset:0;z-index:-1;background-image:var(--halftone);background-size:9px 9px;-webkit-mask-image:radial-gradient(55% 60% at 30% 55%,black 0%,transparent 70%);mask-image:radial-gradient(55% 60% at 30% 55%,black 0%,transparent 70%)}
+.auth__quote{font-family:var(--font-display);font-style:italic;color:var(--muted);margin:var(--space-6) 0 0}
+@media (max-width:760px){.auth{grid-template-columns:1fr;gap:var(--space-8);padding:var(--section-y-phone) var(--container-gutter-phone)}.auth__card{padding:var(--space-5)}}
+
+/* S05 · Waiting for approval / skip the line */
+.wait{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:var(--space-12);padding:var(--section-y-desktop) var(--container-gutter-desktop);align-items:start}
+.wait__bg{position:absolute;inset:0;z-index:-1;background-image:var(--halftone);background-size:9px 9px;-webkit-mask-image:radial-gradient(50% 60% at 75% 40%,black 0%,transparent 70%);mask-image:radial-gradient(50% 60% at 75% 40%,black 0%,transparent 70%)}
+.wait__cards{display:grid;gap:var(--space-6)}
+.wait__status{padding:var(--space-8)}
+.skip{border:1px solid var(--fg);box-shadow:var(--ink-shadow)}
+.skip__actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-2)}
+.skip__facts{margin:0;padding:0;list-style:none;display:grid;gap:var(--space-2);font-size:var(--text-sm);color:var(--fg-2)}
+.skip__facts li::before{content:"— ";color:var(--muted)}
+.wait .plate{aspect-ratio:4/5}
+@media (max-width:760px){.wait{grid-template-columns:1fr;gap:var(--space-8);padding:var(--section-y-phone) var(--container-gutter-phone)}.wait__status{padding:var(--space-5)}}
+
+/* S10 + S11 · App shell and chat thread */
+.app-site{max-width:none;margin:0;border-radius:0;min-height:100vh;overflow-x:clip}
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.shell>*{min-width:0}
+.sidebar{background:var(--surface-warm);border-inline-end:1px solid var(--border);padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-5)}
+.sidebar__brand{font-family:var(--font-display);font-size:var(--text-xl);text-decoration:none;display:flex;align-items:center;gap:var(--space-2)}
+.sidebar__brand svg{width:28px;height:28px}
+.sidebar__group{display:grid;gap:2px}
+.sidebar__label{font-size:var(--text-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--space-2)}
+.sidebar__link{display:block;padding:7px 10px;border-radius:var(--radius-md);text-decoration:none;font-size:var(--text-sm);color:var(--fg-2)}
+.sidebar__link[aria-current=page]{background:color-mix(in oklab,var(--fg) 7%,transparent);color:var(--fg)}
+.sidebar__link:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.sidebar__foot{margin-top:auto;display:grid;gap:var(--space-3)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap;padding:var(--space-3) var(--space-6);border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:20}
+.topbar__left,.topbar__right{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
+.topbar__persona{font-family:var(--font-display);font-size:var(--text-lg)}
+.menu-button{display:none;min-height:44px}
+.thread-wrap{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:calc(100vh - 64px)}
+/* S11 · Depth plane 1 — the painting as a cinematic background crop. It reads at 8–12% under the paper veil. */
+.scene{position:absolute;inset:0;z-index:0;overflow:hidden;background:var(--surface-warm);pointer-events:none}
+.scene__img{position:absolute;inset:-7%;width:114%;height:114%;object-fit:cover;object-position:58% 42%;opacity:.12;filter:grayscale(1) contrast(1.06) brightness(.96);transform-origin:55% 42%;animation:kenburns 18s ease-in-out infinite alternate}
+.scene__wash{position:absolute;inset:0;background:radial-gradient(64% 74% at 50% 44%,color-mix(in oklab,var(--bg) 88%,transparent) 0%,color-mix(in oklab,var(--bg) 46%,transparent) 56%,transparent 86%),linear-gradient(104deg,color-mix(in oklab,var(--fg) 26%,transparent) 0%,transparent 42%)}
+.scene__dots{position:absolute;inset:0;background-image:var(--halftone);background-size:9px 9px;opacity:.3;-webkit-mask-image:radial-gradient(58% 56% at 78% 40%,black 0%,transparent 74%);mask-image:radial-gradient(58% 56% at 78% 40%,black 0%,transparent 74%)}
+.scene__light{position:absolute;inset:0;background:radial-gradient(54% 46% at 3% -6%,color-mix(in oklab,var(--surface) 68%,transparent),transparent 62%)}
+.scene__vignette{position:absolute;inset:0;background:radial-gradient(124% 102% at 50% 42%,transparent 42%,color-mix(in oklab,var(--fg) 26%,transparent) 100%);box-shadow:inset 0 0 120px 34px color-mix(in oklab,var(--fg) 22%,transparent)}
+.scene__grain{position:absolute;inset:0;background:var(--noise);opacity:.09;mix-blend-mode:multiply}
+/* S11 · Depth plane 3 — blind-shadow stripes: the foreground that crosses the panels */
+.scene__blinds{position:absolute;inset:0;z-index:3;background:repeating-linear-gradient(104deg,color-mix(in oklab,var(--fg) 12%,transparent) 0 13px,transparent 13px 54px);opacity:.45;-webkit-mask-image:linear-gradient(to left,black 0%,transparent 34%);mask-image:linear-gradient(to left,black 0%,transparent 34%);pointer-events:none}
+[dir="rtl"] .scene__wash,[dir="rtl"] .scene__dots,[dir="rtl"] .scene__light,[dir="rtl"] .scene__blinds{transform:scaleX(-1)}
+.thread{width:100%;max-width:720px;margin:0 auto;padding:var(--space-8) var(--space-6);display:flex;flex-direction:column;gap:var(--space-4);flex:1;position:relative;z-index:2}
+.bubble{max-width:85%;padding:var(--space-3) var(--space-4);border-radius:18px;font-size:var(--text-base);line-height:1.55}
+.bubble--user{align-self:flex-end;background:var(--fg);color:var(--bg);border-end-end-radius:6px;box-shadow:0 18px 40px color-mix(in oklab,var(--fg) 22%,transparent),7px 11px 22px color-mix(in oklab,var(--fg) 12%,transparent)}
+.bubble--bot{align-self:flex-start;background:linear-gradient(158deg,var(--surface) 0%,color-mix(in oklab,var(--surface) 93%,var(--surface-warm)) 100%);border:1px solid var(--border);border-end-start-radius:6px;box-shadow:0 18px 38px color-mix(in oklab,var(--fg) 12%,transparent),7px 11px 22px color-mix(in oklab,var(--fg) 8%,transparent)}
+.bubble--uncensored{border-color:var(--accent)}
+.bubble__meta{display:block;font-size:var(--text-xs);color:var(--meta);margin-bottom:var(--space-1)}
+.bubble--user .bubble__meta{color:color-mix(in oklab,var(--bg) 75%,transparent)}
+.citations{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-3);align-self:stretch;max-width:85%;position:relative;z-index:2}
+.citation{padding:var(--space-3);border-radius:var(--radius-md);background:linear-gradient(158deg,color-mix(in oklab,var(--surface-warm) 92%,var(--surface)) 0%,var(--surface-warm) 100%);border:1px solid var(--border-soft);font-size:var(--text-sm);text-decoration:none;display:grid;gap:var(--space-1);box-shadow:0 14px 30px color-mix(in oklab,var(--fg) 12%,transparent),5px 9px 18px color-mix(in oklab,var(--fg) 7%,transparent)}
+.citation:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.citation__title{font-weight:500}
+.citation__quote{font-family:var(--font-display);font-style:italic;color:var(--fg-2)}
+.typing{display:inline-flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:.25}}
+.empty{text-align:center;margin:auto;max-width:480px;display:grid;gap:var(--space-4);justify-items:center}
+.empty .plate{width:220px;aspect-ratio:4/5}
+.suggest{display:flex;flex-wrap:wrap;gap:var(--space-2);justify-content:center}
+.composer-wrap{position:sticky;bottom:0;z-index:4;padding:var(--space-4) var(--space-6) var(--space-6);background:linear-gradient(to top,var(--bg) 70%,transparent)}
+.composer{max-width:720px;margin:0 auto;display:flex;gap:var(--space-3);align-items:flex-end;padding:var(--space-3)}
+.composer textarea{flex:1;font:inherit;border:0;background:transparent;resize:none;min-height:44px;padding:10px 12px;color:var(--fg)}
+.composer textarea:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--radius-md)}
+.banner{max-width:720px;margin:0 auto var(--space-3)}
+@media (max-width:760px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .sidebar{display:none}
+  .menu-button{display:inline-flex}
+  .topbar{padding:var(--space-3) var(--space-4)}
+  .topbar__model{display:none}
+  .thread{padding:var(--space-6) var(--space-4)}
+  .composer-wrap{padding:var(--space-3) var(--space-4) var(--space-4)}
+  .bubble,.citations{max-width:100%}
+  .scene__img{object-position:46% 38%}
+  .scene__blinds{-webkit-mask-image:linear-gradient(to left,black 0%,transparent 46%);mask-image:linear-gradient(to left,black 0%,transparent 46%)}
+}
+.fill-76{width:76%}
+
+/* OmniAgent Noir: shared components. Only tokens (tokens.css) and page extras (screens.css). No raw colours. */
+*{box-sizing:border-box}
+html{background:var(--surface-warm)}
+body{margin:0;color:var(--fg);font-family:var(--font-body);font-size:var(--text-base);line-height:var(--leading-body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[data-state]:not(.is-current){display:none!important}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Paper sheet with film grain */
+.site{position:relative;max-width:var(--container-max);margin:var(--space-5) auto var(--space-12);background:var(--bg);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px color-mix(in oklab,var(--fg) 18%,transparent);isolation:isolate;min-height:calc(100vh - 2 * var(--space-5))}
+.site::after{content:"";position:absolute;inset:0;background:var(--noise);opacity:.09;mix-blend-mode:multiply;pointer-events:none;z-index:40}
+
+/* Masthead (compact) */
+.masthead{padding:var(--space-4) var(--container-gutter-desktop) 0}
+.masthead__top{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);font-size:var(--text-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.masthead__brand{display:flex;justify-content:center;align-items:center;gap:var(--space-3);padding:var(--space-2) 0 var(--space-2);text-decoration:none}
+.masthead__word{font-family:var(--font-display);font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.01em}
+.masthead__word i{font-style:italic}
+.masthead__mark{width:40px;height:40px}
+.masthead__rules{border-top:1px solid var(--fg);border-bottom:3px double var(--fg);height:6px}
+
+/* Buttons */
+.button{font:inherit;font-weight:500;font-size:var(--text-base);border:0;cursor:pointer;border-radius:var(--radius-pill);padding:13px 22px;background:var(--fg);color:var(--bg);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:44px;position:relative;overflow:hidden;transition:transform .45s var(--ease-slink),box-shadow .45s var(--ease-standard)}
+.button::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,color-mix(in oklab,var(--surface) 35%,transparent) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s var(--ease-standard)}
+.button:hover::after{transform:translateX(120%)}
+.button:hover{box-shadow:0 10px 24px color-mix(in oklab,var(--fg) 18%,transparent)}
+.button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.button--outline{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+.button--outline:focus-visible{box-shadow:inset 0 0 0 1px var(--fg),var(--focus-ring)}
+.button--small{padding:8px 16px;font-size:var(--text-sm);min-height:40px}
+.button--block{width:100%}
+.button[disabled]{opacity:.55;cursor:not-allowed}
+.lang-toggle{font:inherit;font-size:var(--text-sm);background:var(--surface);color:var(--fg);border:1px solid var(--border);border-radius:var(--radius-pill);padding:6px 14px;cursor:pointer;min-height:36px}
+.lang-toggle:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+
+/* Liquid glass */
+.glass{position:relative;border-radius:var(--radius-lg);background:var(--glass-fill);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border:1px solid var(--glass-edge);box-shadow:var(--elev-raised)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(140deg,color-mix(in oklab,var(--surface) 70%,transparent),transparent 45%)}
+.glass>*{position:relative}
+
+/* Kicker + headings */
+.kicker{font-size:var(--text-xs);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--space-3);display:flex;align-items:center;gap:var(--space-3)}
+.kicker::before{content:"";width:28px;height:1px;background:var(--fg)}
+.display{font-family:var(--font-display);font-weight:400;font-size:clamp(40px,5vw,var(--text-3xl));line-height:var(--leading-tight);letter-spacing:var(--tracking-display);margin:0 0 var(--space-4)}
+.display em{font-style:italic;color:var(--accent)}
+.lede{font-family:var(--font-display);font-size:var(--text-xl);line-height:1.35;color:var(--fg-2);margin:0 0 var(--space-5);max-width:30em}
+.note{font-size:var(--text-sm);color:var(--muted);margin:var(--space-3) 0 0}
+
+/* Inputs */
+.field{display:grid;gap:var(--space-2);margin-bottom:var(--space-4)}
+.field__label{font-size:var(--text-sm);font-weight:500}
+.input{font:inherit;width:100%;min-height:48px;border-radius:var(--radius-pill);padding:12px 18px;border:1px solid var(--fg);background:var(--surface);color:var(--fg)}
+.input:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.input[aria-invalid=true]{border-color:var(--danger)}
+.check{display:flex;gap:var(--space-3);align-items:flex-start;font-size:var(--text-sm);margin-bottom:var(--space-5)}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--fg);flex:none}
+.check input:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+
+/* Alerts */
+.alert{display:flex;gap:var(--space-3);align-items:flex-start;padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);border:1px solid var(--border);background:var(--surface);font-size:var(--text-sm);margin-bottom:var(--space-4)}
+.alert__icon{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:var(--text-xs);font-weight:600;color:var(--surface)}
+.alert--danger .alert__icon{background:var(--danger)}
+.alert--warn .alert__icon{background:var(--warn)}
+.alert--success .alert__icon{background:var(--success)}
+.alert--info .alert__icon{background:var(--fg)}
+
+/* Plate: framed painting with canvas texture */
+.plate{margin:0;position:relative;overflow:hidden;border:1px solid var(--fg);border-radius:var(--radius-sm);box-shadow:var(--ink-shadow);background:var(--fg);aspect-ratio:4/5;rotate:.6deg}
+.plate__img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);clip-path:inset(0 0 0 0)}
+.plate::after{content:"";position:absolute;inset:0;background:var(--canvas),var(--noise);background-size:260px 260px,200px 200px;mix-blend-mode:soft-light;opacity:.85;pointer-events:none}
+.plate__caption{position:absolute;inset-inline-start:var(--space-4);bottom:var(--space-3);z-index:2;font-family:var(--font-display);font-style:italic;font-size:var(--text-sm);color:var(--bg);text-shadow:0 1px 8px color-mix(in oklab,var(--fg) 70%,transparent)}
+.plate--todo{background:var(--surface-warm);display:grid;place-items:center}
+.plate--todo .plate__todo{position:relative;z-index:2;text-align:center;padding:var(--space-8);font-family:var(--font-display);font-style:italic;font-size:var(--text-lg);color:var(--muted)}
+.plate--todo::before{content:"";position:absolute;inset:0;background-image:var(--halftone);background-size:9px 9px}
+.plate--todo .plate__caption{color:var(--muted);text-shadow:none}
+
+/* Badges, pills, meters */
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:var(--text-xs);padding:3px 10px;border-radius:var(--radius-pill);border:1px solid var(--border);color:var(--muted);background:var(--surface)}
+.plan-pill{display:inline-flex;font-size:var(--text-xs);font-weight:500;padding:4px 10px;border-radius:var(--radius-pill);background:var(--fg);color:var(--bg)}
+.turns-meter{display:grid;gap:6px;font-size:var(--text-xs);color:var(--muted)}
+.turns-meter__bar{height:4px;border-radius:var(--radius-pill);background:var(--border);overflow:hidden}
+.turns-meter__fill{height:100%;background:var(--fg)}
+
+/* Toggle (Regular / Uncensored) */
+.mode-toggle{display:inline-flex;border:1px solid var(--fg);border-radius:var(--radius-pill);padding:3px;gap:3px}
+.mode-toggle__opt{font:inherit;font-size:var(--text-sm);border:0;border-radius:var(--radius-pill);padding:6px 14px;min-height:36px;background:transparent;color:var(--fg);cursor:pointer;transition:background var(--motion-base) var(--ease-standard),color var(--motion-base)}
+.mode-toggle__opt[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.mode-toggle__opt:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.select{font:inherit;font-size:var(--text-sm);min-height:40px;padding:8px 12px;border-radius:var(--radius-md);border:1px solid var(--border);background:var(--surface);color:var(--fg)}
+.select:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+
+/* Plan card */
+.plan-card{padding:var(--space-6);display:grid;gap:var(--space-3)}
+.plan-card__price{font-family:var(--font-display);font-size:var(--text-2xl);line-height:1}
+.plan-card__price small{font-family:var(--font-body);font-size:var(--text-sm);color:var(--muted)}
+
+/* Reveal motion (fades in AND back out) */
+.reveal{opacity:0;translate:0 28px;filter:blur(6px);transition:opacity var(--reveal-duration) var(--ease-standard),translate var(--reveal-duration) var(--ease-standard),filter var(--reveal-duration) var(--ease-standard);transition-delay:var(--d,0s)}
+.reveal.is-in{opacity:1;translate:0 0;filter:none}
+.plate.reveal{translate:0 0;filter:none}
+.plate.reveal .plate__img{clip-path:inset(0 100% 0 0);transition:clip-path 1.3s var(--ease-standard) .1s}
+.plate.reveal.is-in .plate__img{clip-path:inset(0 0 0 0);animation:kenburns 18s ease-in-out 1.4s infinite alternate}
+@keyframes kenburns{to{scale:1.08}}
+.no-js .reveal{opacity:1;translate:0 0;filter:none}
+.no-js .plate.reveal .plate__img{clip-path:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;translate:0 0;filter:none}
+  .plate.reveal .plate__img{clip-path:none}
+  .plate{rotate:0deg}
+}
+@media (max-width:760px){
+  .masthead{padding:var(--space-3) var(--container-gutter-phone) 0}
+  .site{margin:0;border-radius:0}
+}
+
+/* ---- S10 + S11: app shell — rail, sheet, composer, image frame ---- */
+.skip-link{position:absolute;inset-inline-start:-9999px;top:0;z-index:80;background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:0 0 var(--radius-md) 0;text-decoration:none;font-size:var(--text-sm)}
+.skip-link:focus-visible{inset-inline-start:0;outline:none;box-shadow:var(--focus-ring)}
+.scrim{position:fixed;inset:0;z-index:50;background:color-mix(in oklab,var(--fg) 36%,transparent);border:0;padding:0}
+.scrim[hidden]{display:none}
+.shell{grid-template-columns:230px minmax(0,1fr)}
+.sidebar__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)}
+.sidebar__collapse{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border-radius:var(--radius-md);border:1px solid var(--border);background:var(--surface);color:var(--fg);cursor:pointer}
+.sidebar__collapse:hover{background:var(--surface-warm)}
+.sidebar__collapse:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.sidebar__model{display:none;gap:var(--space-2)}
+.sidebar__model .select{width:100%}
+.rail__mark{display:none}
+.mode-toggle__opt{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.mode-toggle__check{display:none;font-size:var(--text-xs)}
+.mode-toggle__opt[aria-checked=true]{background:var(--fg);color:var(--bg)}
+.mode-toggle__opt[aria-checked=true] .mode-toggle__check{display:inline}
+.mode-regular .bubble--uncensored{border-color:var(--border)}
+.composer{flex-direction:column;align-items:stretch;gap:var(--space-2)}
+.composer__row{display:flex;gap:var(--space-3);align-items:flex-end}
+.composer__icon{flex:none;width:44px;height:44px;display:inline-grid;place-items:center;border-radius:var(--radius-pill);border:1px solid var(--border);background:var(--surface);color:var(--fg);cursor:pointer}
+.composer__icon:hover{background:var(--surface-warm)}
+.composer__icon:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.composer__options{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.composer__option{display:inline-flex;align-items:center;gap:6px;font-size:var(--text-xs);color:var(--muted);border:1px solid var(--border);border-radius:var(--radius-pill);padding:6px 14px;min-height:44px;cursor:pointer;background:var(--surface)}
+.composer__option input{width:16px;height:16px;margin:0;accent-color:var(--fg)}
+.composer__option:focus-within{box-shadow:var(--focus-ring)}
+.composer__stop{display:none}
+.composer.is-streaming .composer__stop{display:inline-flex}
+.composer.is-streaming .composer__send{display:none}
+.composer.is-streaming textarea{opacity:.5}
+.empty{align-content:center}
+.empty .plate{width:min(360px,100%);aspect-ratio:16/9}
+.thread-saved{display:flex;flex-direction:column;gap:var(--space-4);width:100%;max-width:720px;margin:0 auto}
+.chat-image{margin:0;position:relative;border:1px solid var(--fg);border-radius:var(--radius-sm);box-shadow:var(--ink-shadow);background:var(--fg);rotate:.6deg;max-width:420px}
+.chat-image__frame{min-height:170px;display:grid;place-items:center;padding:var(--space-6)}
+.chat-image__note{margin:0;font-family:var(--font-display);font-style:italic;font-size:var(--text-lg);color:var(--bg)}
+.chat-image .plate__caption{position:static;background:var(--fg);padding:var(--space-2) var(--space-4) var(--space-3)}
+/* Collapsed rail — EXTRAPOLATED per the O-12 spec (desktop icon rail) */
+.shell.is-rail{grid-template-columns:78px minmax(0,1fr)}
+.shell.is-rail .sidebar{padding:var(--space-4) var(--space-3);align-items:center}
+.shell.is-rail .sidebar__head{flex-direction:column;gap:var(--space-3)}
+.shell.is-rail .sidebar__word,.shell.is-rail .sidebar__text,.shell.is-rail .sidebar__label,.shell.is-rail .sidebar__foot{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.shell.is-rail .rail__mark{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:var(--radius-pill);border:1px solid var(--border);font-size:var(--text-xs);color:var(--muted);flex:none}
+.shell.is-rail .sidebar__link{display:grid;place-items:center;padding:7px}
+.shell.is-rail .button--block{width:auto}
+/* Phones: the sidebar is a sheet from the start side */
+@media (max-width:760px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .sidebar{position:fixed;inset-block:0;inset-inline-start:0;width:min(86vw,320px);z-index:60;transform:translateX(var(--sheet-x,-100%));transition:transform 320ms var(--ease-standard);box-shadow:var(--elev-raised)}
+  [dir="rtl"] .sidebar{--sheet-x:100%}
+  body.sheet-open .sidebar{transform:none}
+  .sidebar__model{display:grid}
+  .sidebar__collapse{display:none}
+  .citations{display:flex;overflow-x:auto;padding-bottom:var(--space-2)}
+  .citation{min-width:220px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sidebar{transition:none}
+}
+
+/* ---- S11b · Source card: the glass dialog over a dimmed chat thread ---- */
+.scene__img{opacity:.26;object-position:52% 28%;inset:-8%;width:116%;height:116%;transform-origin:52% 30%}
+.scene__wash{background:radial-gradient(70% 78% at 46% 42%,color-mix(in oklab,var(--bg) 78%,transparent) 0%,color-mix(in oklab,var(--bg) 34%,transparent) 58%,transparent 88%),linear-gradient(104deg,color-mix(in oklab,var(--fg) 34%,transparent) 0%,transparent 46%)}
+.scene__word{position:absolute;z-index:1;inset-block-start:9%;inset-inline-end:6px;margin:0;writing-mode:vertical-rl;text-orientation:mixed;font-family:var(--font-display);font-size:clamp(120px,15vw,210px);line-height:.82;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px color-mix(in oklab,var(--bg) 68%,transparent);opacity:.42;pointer-events:none;user-select:none}
+.scene__caption{position:absolute;z-index:3;inset-inline-end:0;inset-block-end:0;margin:0;padding:var(--space-8) var(--container-gutter-desktop) var(--space-5);max-width:min(440px,82%);font-family:var(--font-display);font-style:italic;font-size:var(--text-sm);color:var(--bg);text-shadow:0 1px 14px color-mix(in oklab,var(--fg) 70%,transparent);background:linear-gradient(to top,color-mix(in oklab,var(--fg) 74%,transparent),transparent 82%)}
+.source-scrim{position:fixed;inset:0;z-index:60;background:color-mix(in oklab,var(--fg) 46%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.source-scrim[hidden]{display:none}
+body.source-open{overflow:hidden}
+.source-dialog{position:fixed;inset:0;z-index:61;display:grid;place-items:center;padding:var(--space-6)}
+.source-dialog[hidden]{display:none}
+.source-panel{position:relative;width:min(560px,100%);padding:var(--space-8);border-radius:var(--radius-lg);background:color-mix(in oklab,var(--surface) 93%,transparent);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--glass-edge);box-shadow:0 46px 100px color-mix(in oklab,var(--fg) 46%,transparent)}
+.source-panel:focus-visible{outline:none}
+.source-dialog:not([hidden]) .source-panel{animation:source-in 360ms var(--ease-standard) both}
+@keyframes source-in{from{opacity:0;translate:0 18px;filter:blur(6px)}to{opacity:1;translate:0 0;filter:none}}
+.source-panel__kicker{font-size:var(--text-xs);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--space-3);display:flex;align-items:center;gap:var(--space-3)}
+.source-panel__kicker::before{content:"";width:28px;height:1px;background:var(--fg)}
+.source-title{font-family:var(--font-display);font-weight:400;font-size:var(--text-2xl);line-height:1.1;margin:0 0 var(--space-2)}
+.source-domain{font-family:var(--font-mono);font-size:var(--text-sm);color:var(--muted);margin:0 0 var(--space-6);direction:ltr;text-align:start}
+.source-label{font-size:var(--text-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--space-2)}
+.source-quote{font-family:var(--font-display);font-style:italic;font-size:var(--text-xl);line-height:1.4;color:var(--fg);margin:0;padding-inline-start:var(--space-4);border-inline-start:2px solid var(--fg)}
+.source-unavailable{font-size:var(--text-base);color:var(--fg-2);margin:0;padding:var(--space-4);border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface)}
+.source-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6)}
+.source-skeleton{display:grid;gap:var(--space-3);padding-block:var(--space-2)}
+.source-skeleton__line{height:14px;border-radius:7px;background:var(--border-soft)}
+.source-skeleton__line--quote{height:22px;margin-top:var(--space-2)}
+[data-dlg]:not(.is-current){display:none!important}
+.source-chip{position:absolute;z-index:4;inset-block-start:-18px;inset-inline-end:-14px;display:grid;gap:2px;max-width:220px;padding:var(--space-3) var(--space-4);border-radius:var(--radius-lg);background:color-mix(in oklab,var(--surface) 80%,transparent);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);border:1px solid var(--glass-edge);box-shadow:12px 18px 40px color-mix(in oklab,var(--fg) 26%,transparent);pointer-events:none}
+.source-chip__v{font-family:var(--font-display);font-size:var(--text-lg);line-height:1.15;color:var(--fg)}
+.citation{font:inherit;color:inherit;text-align:start;width:100%;cursor:pointer}
+.citation:hover{box-shadow:0 18px 38px color-mix(in oklab,var(--fg) 16%,transparent),6px 10px 20px color-mix(in oklab,var(--fg) 9%,transparent)}
+@media (max-width:760px){
+  .source-panel{padding:var(--space-6)}
+  .source-chip{inset-inline-end:-6px;max-width:170px}
+  .scene__caption{padding:var(--space-6) var(--container-gutter-phone) var(--space-4);max-width:72%}
+}
+@media (prefers-reduced-motion:reduce){
+  .source-dialog:not([hidden]) .source-panel{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#thread">Skip to the conversation</a>
+<div class="site app-site">
+  <div class="shell">
+    <div class="scrim" data-scrim hidden></div>
+
+    <nav class="sidebar" id="sidebar" data-component="sidebar" aria-label="Main" data-he-label="ראשי">
+      <div class="sidebar__head">
+        <a class="sidebar__brand" href="#od:O-01" lang="en">
+          <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="none" stroke="currentColor"/><path d="M8 15h18l-2-4c-1-2-3-3-7-3s-6 1-7 3z" fill="currentColor"/><rect x="6" y="15" width="22" height="2.4" rx="1.2" fill="currentColor"/><path d="M11 22c2 2 4 3 6 3s4-1 6-3" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span class="sidebar__word">Omni<i>Agent</i></span>
+        </a>
+        <button class="sidebar__collapse" type="button" data-collapse aria-expanded="true">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M8.5 3.5v13"/><path d="M13 8l-2.5 2.5L13 13"/></svg>
+        </button>
+      </div>
+      <a class="button button--block" href="#od:O-13?state=empty" data-component="button">
+        <span class="rail__mark" aria-hidden="true">+</span>
+        <span class="sidebar__text" data-he="תיק חדש">New case</span>
+      </a>
+      <div class="sidebar__group" data-component="history-list">
+        <p class="sidebar__label" data-he="היום">Today</p>
+        <a class="sidebar__link" href="#od:O-14" aria-current="page"><span class="rail__mark" aria-hidden="true">H</span><span class="sidebar__text" data-he="איך הסתירו אלכוהול בתקופת היובש">How speakeasies hid the booze</span></a>
+        <a class="sidebar__link" href="#od:O-13"><span class="rail__mark" aria-hidden="true">D</span><span class="sidebar__text" data-he="נבל ל-D&amp;D">My D&amp;D villain</span></a>
+        <p class="sidebar__label" data-he="אתמול">Yesterday</p>
+        <a class="sidebar__link" href="#od:O-13"><span class="rail__mark" aria-hidden="true">S</span><span class="sidebar__text" data-he="טיעון בעד מונרכיה">Steelman: monarchy</span></a>
+        <a class="sidebar__link" href="#od:O-13"><span class="rail__mark" aria-hidden="true">P</span><span class="sidebar__text" data-he="מייל פישינג לתרגול">Phishing drill email</span></a>
+      </div>
+      <div class="sidebar__group">
+        <p class="sidebar__label" data-he="סוכנים">Agents</p>
+        <a class="sidebar__link" href="#od:O-18"><span class="rail__mark" aria-hidden="true">P</span><span class="sidebar__text" data-he="פרסונות">Personas</span></a>
+        <a class="sidebar__link" href="S12-research.html"><span class="rail__mark" aria-hidden="true">R</span><span class="sidebar__text" data-he="ספריית מחקרים">Research library</span></a>
+        <a class="sidebar__link" href="S16-memory.html"><span class="rail__mark" aria-hidden="true">M</span><span class="sidebar__text" data-he="זיכרון">Memory</span></a>
+        <a class="sidebar__link" href="#od:O-22"><span class="rail__mark" aria-hidden="true">S</span><span class="sidebar__text" data-he="הגדרות">Settings</span></a>
+        <a class="sidebar__link" data-state="owner" href="S22-owner-console.html"><span class="rail__mark" aria-hidden="true">O</span><span class="sidebar__text" data-he="בעלים">Owner</span></a>
+      </div>
+      <label class="sidebar__model">
+        <span class="sidebar__label" data-he="מודל">Model</span>
+        <select class="select" data-component="model-picker" data-model-picker>
+          <option>GLM 5.3 Flash</option><option>DeepSeek V4.1 Flash</option><option>Kimi K3</option><option>Qwen 3.8</option>
+        </select>
+      </label>
+      <div class="sidebar__foot">
+        <span class="plan-pill" data-component="plan-pill" data-he="ניסיון · נשארו 7 ימים">Trial · 7 days left</span>
+        <div class="turns-meter" data-component="turns-meter">
+          <span data-he="שימוש: 38$ מתוך 50$ נשארו">Usage: $38 of $50 left</span>
+          <span class="turns-meter__bar"><span class="turns-meter__fill fill-76"></span></span>
+        </div>
+      </div>
+    </nav>
+
+    <div>
+      <header class="topbar">
+        <div class="topbar__left">
+          <button class="button button--outline button--small menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar" data-he-label="פתיחת תפריט">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+          </button>
+          <span class="topbar__persona" data-he="החוקרת">The Researcher</span>
+          <span class="badge" data-he="מצטטת מקורות">cites sources</span>
+        </div>
+        <div class="topbar__right">
+          <label class="topbar__model">
+            <span class="visually-hidden" data-he="מודל">Model</span>
+            <select class="select" data-component="model-picker" data-model-picker>
+              <option>GLM 5.3 Flash</option><option>DeepSeek V4.1 Flash</option><option>Kimi K3</option><option>Qwen 3.8</option>
+            </select>
+          </label>
+          <span class="badge topbar__model" data-he="משקלים פתוחים">Open weights</span>
+          <div class="mode-toggle" role="radiogroup" aria-label="Mode" data-he-label="מצב" data-component="mode-toggle">
+            <button class="mode-toggle__opt" type="button" role="radio" aria-checked="false" data-mode="regular"><span class="mode-toggle__check" aria-hidden="true">✓</span><span data-he="רגיל">Regular</span></button>
+            <button class="mode-toggle__opt" type="button" role="radio" aria-checked="true" data-mode="uncensored"><span class="mode-toggle__check" aria-hidden="true">✓</span><span data-he="לא מצונזר">Uncensored</span></button>
+          </div>
+          <button class="lang-toggle" type="button" data-lang-toggle data-he="English">עברית</button>
+        </div>
+      </header>
+
+      <main id="thread" data-screen="S11b" data-default-state="loaded" class="thread-wrap">
+        <!-- Depth plane 1: the painting as a cinematic crop behind the conversation -->
+        <div class="scene">
+          <img class="scene__img" src="../assets/painting-card-catalogue.jpg" alt="A black-and-white oil painting of a card catalogue with one drawer open, cropped large behind the conversation." data-he-alt="ציור שמן בשחור־לבן של מערך כרטיסים עם מגירה אחת פתוחה, חתוך גדול מאחורי השיחה." width="1400" height="1875">
+          <div class="scene__wash"></div>
+          <div class="scene__dots"></div>
+          <div class="scene__light"></div>
+          <div class="scene__vignette"></div>
+          <div class="scene__grain"></div>
+        </div>
+        <!-- Depth plane 3: blind-shadow stripes crossing the foreground -->
+        <div class="scene__blinds" aria-hidden="true"></div>
+        <!-- Foreground: the giant outline word and the Fig. caption -->
+        <p class="scene__word" aria-hidden="true">SOURCE</p>
+        <figure class="scene__caption">
+          <figcaption data-he="איור 3: מערך כרטיסים, מגירה אחת פתוחה.">Fig. 3: One drawer open.</figcaption>
+        </figure>
+        <!-- Empty state -->
+        <section class="empty thread" data-state="empty collapsed">
+          <figure class="plate reveal" data-component="plate">
+            <img class="plate__img" src="../assets/painting-office.webp" alt="Black-and-white oil painting of a detective's office at night" data-he-alt="ציור שמן בשחור-לבן של משרד בלש בלילה" width="1344" height="768">
+            <figcaption class="plate__caption" data-he="איור 1: המשרד, אחרי שעות.">Fig. 1: The office, after hours.</figcaption>
+          </figure>
+          <h2 class="display"><span data-he="כל תיק מתחיל ב">Every case starts with a </span><em data-he="שאלה.">question.</em></h2>
+          <div class="suggest">
+            <a class="button button--outline button--small" href="#" data-prompt="Explain how a mortgage rate is set, with sources." data-he="הסבירו לי את שיעור המשכנתאות, עם מקורות.">Explain how a mortgage rate is set, with sources.</a>
+            <a class="button button--outline button--small" href="#" data-prompt="Help me plan a four-day Lisbon trip." data-he="עזרו לי לתכנן טיול של ארבעה ימים בליסבון.">Help me plan a four-day Lisbon trip.</a>
+            <a class="button button--outline button--small" href="#" data-prompt="Play a hard-boiled detective and interview me about my day." data-he="שחקו בלש קשוח ושאלו אותי על היום שלי.">Play a hard-boiled detective and interview me about my day.</a>
+          </div>
+        </section>
+
+        <!-- Thread: every state except empty -->
+        <section class="thread is-current" data-state="loaded loading unavailable streaming done blocked self-harm-help provider-down offline turn-cap image-loading image-blocked collapsed" role="log" aria-live="polite" aria-label="Conversation" data-he-label="שיחה">
+          <div class="banner alert alert--warn" role="status" data-state="offline"><span class="alert__icon" aria-hidden="true">!</span><span data-he="אתם במצב לא מקוון. ההיסטוריה זמינה, השליחה תחזור כשהחיבור יחזור.">You're offline. History is readable. Sending comes back with your connection.</span></div>
+
+          <p class="bubble bubble--user" data-component="message-bubble"><span class="bubble__meta" data-he="אתם">You</span><span data-he="איך מועדוני מחתרת הסתירו אלכוהול בתקופת היובש בארה״ב?">How did speakeasies hide liquor during Prohibition?</span></p>
+          <div class="bubble bubble--bot bubble--uncensored" data-component="message-bubble">
+            <span class="bubble__meta" lang="en">The Researcher · GLM 5.3 Flash · <span data-mode-label>Uncensored</span></span>
+            <span dir="auto" data-he="ביצירתיות. קירות כפולים, מדפים מסתובבים, בקבוקים מחוברים לצנרת שאפשר לרוקן לביוב בלחיצה, וכניסה דרך חנות פרחים. הסיסמה בדלת הייתה החלק הקל.">Creatively. Double walls, swinging shelves, bottles plumbed to a drain you could empty with one lever, and a front door that looked like a florist's. The password at the door was the easy part.</span>
+          </div>
+          <div class="citations" data-component="citation-card">
+            <button class="citation" type="button" data-source="register" aria-haspopup="dialog">
+              <span class="citation__title" data-he="רשומת היובש · להדגמה">The Prohibition Register · illustrative</span>
+              <span class="citation__quote" data-he="״הבר נעלם מאחורי קיר מסתובב.״">"The bar vanished behind a revolving wall."</span>
+            </button>
+            <button class="citation" type="button" data-source="chronicle" aria-haspopup="dialog">
+              <span class="citation__title" data-he="עיתון נמל העיר · להדגמה">Harbor City Chronicle · illustrative</span>
+              <span class="citation__quote" data-he="״ידית אחת, והראיות נשטפו.״">"One lever, and the evidence went down the drain."</span>
+            </button>
+          </div>
+          <p class="bubble bubble--user" data-state="streaming blocked self-harm-help provider-down offline turn-cap image-loading image-blocked"><span class="bubble__meta" data-he="אתם">You</span><span data-he="ואיך המשטרה מצאה אותם בכל זאת?">And how did the police still find them?</span></p>
+
+          <div class="bubble bubble--bot is-current" data-state="streaming" aria-live="polite" aria-atomic="true">
+            <span class="bubble__meta" lang="en">The Researcher · GLM 5.3 Flash · <span data-mode-label>Uncensored</span></span>
+            <span data-he="בעיקר בגלל ריח, הלשנות, ו…">Mostly smell, snitches, and</span> <span class="typing" role="img" aria-label="Typing" data-he-label="מקלידה"><i></i><i></i><i></i></span>
+          </div>
+
+          <div class="alert alert--danger" role="alert" data-state="blocked"><span class="alert__icon" aria-hidden="true">!</span><span data-he="זה עבר את אחד מארבעת הקווים האדומים שלנו (קוד R3). נסחו מחדש, ונמשיך.">That crosses one of our four hard lines (code R3). Rephrase it and we'll carry on.</span></div>
+          <div class="alert alert--info" role="alert" data-state="self-harm-help"><span class="alert__icon" aria-hidden="true">i</span><span data-he="נשמע שקשה לכם עכשיו. אתם לא צריכים להתמודד עם זה לבד. בישראל: ער״ן 1201. בארה״ב: 988. אני כאן אם תרצו לדבר.">That sounds heavy. You don't have to carry it alone. In Israel, call ERAN at 1201. In the US, call or text 988. I'm here if you want to talk.</span></div>
+          <div class="alert alert--warn" role="alert" data-state="provider-down"><span class="alert__icon" aria-hidden="true">!</span><span data-he="המודל הזה לא עונה כרגע. ההודעה שלכם נשארה בתיבה. נסו שוב או בחרו מודל אחר.">That model's not answering. Your message is still in the box. Try again, or pick another model.</span></div>
+          <div class="alert alert--warn" role="alert" data-state="turn-cap"><span class="alert__icon" aria-hidden="true">!</span><span data-he="ניצלתם את השימוש של התקופה. הוא מתאפס ב-14 בנובמבר, או שדרגו עכשיו ותקבלו את התוכנית המלאה מיד.">You've used this period's allowance. It resets on 14 Nov, or upgrade now and get the full plan straight away.</span></div>
+
+          <!-- Image reply: the plate is still coming. EXTRAPOLATED: the blocked line and the caption are designer copy. -->
+          <figure class="chat-image" data-component="image-frame" data-state="image-loading image-blocked">
+            <div class="chat-image__frame">
+              <p class="chat-image__note" data-state="image-loading" data-he="מפתחים את התמונה…">Developing the plate…</p>
+              <p class="chat-image__note" data-state="image-blocked" data-he="התמונה נחסמה. נסו לבקש אחרת.">That image was blocked. Try another prompt.</p>
+            </div>
+            <figcaption class="plate__caption" data-he="איור 2: התמונה, עדיין לא יבשה.">Fig. 2: The plate, still wet.</figcaption>
+          </figure>
+
+          <div class="thread-saved" data-saved></div>
+        </section>
+
+        <div class="composer-wrap">
+          <form class="composer glass" data-component="composer">
+            <div class="composer__row">
+              <label class="visually-hidden" for="ask" data-he="שאלו כל דבר">Ask anything</label>
+              <textarea id="ask" rows="1" placeholder="Ask anything." data-he-placeholder="שאלו כל דבר."></textarea>
+              <button class="composer__icon" type="button" aria-label="Attach a file" data-he-label="צרוף קובץ">
+                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 9 9.6 14.9a3.4 3.4 0 0 1-4.8-4.8l6.1-6.1a2.3 2.3 0 0 1 3.2 3.2l-6.1 6.1a1.2 1.2 0 0 1-1.7-1.7l5.5-5.5"/></svg>
+              </button>
+              <button class="button composer__send" type="submit" data-he="שליחה">Send</button>
+              <button class="button button--outline composer__stop" type="button" data-stop data-he="עצור">Stop</button>
+            </div>
+            <div class="composer__options">
+              <label class="composer__option"><input type="checkbox" name="deep-research"><span data-he="מחקר עמוק">Deep Research</span></label>
+              <label class="composer__option"><input type="checkbox" name="think-hard"><span data-he="חשיבה עמוקה (GLM 5.3, חשיבה ארוכה)">Think hard (GLM 5.3, high reasoning)</span></label>
+              <label class="composer__option"><input type="checkbox" name="council"><span data-he="מועצה">Council</span></label>
+            </div>
+          </form>
+        </div>
+      </main>
+      <script>
+/* OmniAgent Noir: shared behaviour for every screen.
+   ?lang=he → Hebrew, right-to-left      ?state=<name> → show that state
+   Content works without this file. It only adds language, states and motion. */
+(function () {
+  const root = document.documentElement;
+  root.classList.remove('no-js');
+  const params = new URLSearchParams((window.__ODQS||''));
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const main = document.querySelector('main[data-screen]');
+  const shell = document.querySelector('.shell');
+  const sidebar = document.getElementById('sidebar');
+  const menuBtn = document.querySelector('.menu-button');
+  const scrim = document.querySelector('[data-scrim]');
+  const railBtn = document.querySelector('[data-collapse]');
+  const form = document.querySelector('.composer');
+  const ask = document.getElementById('ask');
+  const stopBtn = form ? form.querySelector('[data-stop]') : null;
+  const savedBox = document.querySelector('[data-saved]');
+  const modeOpts = Array.prototype.slice.call(document.querySelectorAll('.mode-toggle__opt'));
+  const REPLY = "Creatively. Double walls, swinging shelves, bottles plumbed to a drain you could empty with one lever, and a front door that looked like a florist's. The password at the door was the easy part.";
+  const KEY = 'omni:history:' + (main ? main.dataset.screen : 'shell');
+  const MODE_KEY = 'omni:mode:' + (main ? main.dataset.screen : 'shell');
+  let mode = 'regular';
+  let timer = null;
+  let history = [];
+  try { history = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { history = []; }
+
+  function t(en, he) { return root.lang === 'he' ? he : en; }
+  function modeLabel() { return mode === 'uncensored' ? 'Uncensored' : 'Regular'; }
+
+  /* Language: every element with data-he keeps its English in data-en */
+  function setLang(lang) {
+    const he = lang === 'he';
+    root.lang = he ? 'he' : 'en';
+    root.dir = he ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-he]').forEach(el => {
+      if (!el.hasAttribute('data-en')) el.setAttribute('data-en', el.textContent);
+      el.textContent = he ? el.getAttribute('data-he') : el.getAttribute('data-en');
+    });
+    document.querySelectorAll('[data-he-placeholder]').forEach(el => {
+      if (!el.hasAttribute('data-en-placeholder')) el.setAttribute('data-en-placeholder', el.placeholder);
+      el.placeholder = he ? el.getAttribute('data-he-placeholder') : el.getAttribute('data-en-placeholder');
+    });
+    document.querySelectorAll('[data-he-alt]').forEach(el => {
+      if (!el.hasAttribute('data-en-alt')) el.setAttribute('data-en-alt', el.alt);
+      el.alt = he ? el.getAttribute('data-he-alt') : el.getAttribute('data-en-alt');
+    });
+    document.querySelectorAll('[data-he-label]').forEach(el => {
+      if (!el.hasAttribute('data-en-label')) el.setAttribute('data-en-label', el.getAttribute('aria-label') || '');
+      el.setAttribute('aria-label', he ? el.getAttribute('data-he-label') : el.getAttribute('data-en-label'));
+    });
+    railLabel();
+    renderSaved();
+  }
+  setLang(params.get('lang') === 'he' ? 'he' : 'en');
+  document.querySelectorAll('[data-lang-toggle]').forEach(b => b.addEventListener('click', () => setLang(root.lang === 'he' ? 'en' : 'he')));
+
+  /* States: <main data-default-state="x">, elements with data-state="x y" */
+  function syncComposer() {
+    if (!form || !ask) return;
+    const offline = main && main.dataset.currentState === 'offline';
+    ask.disabled = form.classList.contains('is-streaming') || offline;
+  }
+  function setState(name) {
+    const current = name || (main && main.dataset.defaultState);
+    document.querySelectorAll('[data-state]').forEach(el => {
+      el.classList.toggle('is-current', el.dataset.state.split(' ').includes(current));
+    });
+    if (main) main.dataset.currentState = current;
+    if (shell) {
+      const on = shell.classList.toggle('is-rail', current === 'collapsed');
+      if (railBtn) railBtn.setAttribute('aria-expanded', String(!on));
+    }
+    syncComposer();
+  }
+  setState(params.get('state'));
+  document.querySelectorAll('[data-go-state]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); setState(b.dataset.goState); }));
+  window.omniSetState = setState;
+
+  /* Mode: a two-segment radio group, remembered per conversation */
+  function setMode(next, save) {
+    mode = next;
+    modeOpts.forEach(o => o.setAttribute('aria-checked', String(o.dataset.mode === next)));
+    document.querySelectorAll('[data-mode-label]').forEach(el => { el.textContent = modeLabel(); });
+    root.classList.toggle('mode-regular', next !== 'uncensored');
+    if (save) { try { localStorage.setItem(MODE_KEY, next); } catch (e) {} }
+  }
+  modeOpts.forEach(o => o.addEventListener('click', () => setMode(o.dataset.mode, true)));
+  modeOpts.forEach((o, i) => o.addEventListener('keydown', e => {
+    if (['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].indexOf(e.key) < 0) return;
+    e.preventDefault();
+    const step = (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 1;
+    const next = modeOpts[(i + step + modeOpts.length) % modeOpts.length];
+    next.focus();
+    setMode(next.dataset.mode, true);
+  }));
+  let storedMode = null;
+  try { storedMode = localStorage.getItem(MODE_KEY); } catch (e) {}
+  const preset = modeOpts.filter(o => o.getAttribute('aria-checked') === 'true')[0];
+  setMode(storedMode || (preset ? preset.dataset.mode : 'regular'), false);
+
+  /* Composer: send, lock while streaming, stop, history that survives a reload */
+  function persist() { try { localStorage.setItem(KEY, JSON.stringify(history)); } catch (e) {} }
+  function makeBubble(role, text) {
+    const p = document.createElement('p');
+    p.className = 'bubble bubble--' + role;
+    p.setAttribute('data-component', 'message-bubble');
+    const meta = document.createElement('span');
+    meta.className = 'bubble__meta';
+    meta.textContent = role === 'user' ? t('You', 'אתם') : 'The Researcher · GLM 5.3 Flash · ' + modeLabel();
+    const body = document.createElement('span');
+    body.setAttribute('dir', 'auto');
+    body.textContent = text;
+    p.appendChild(meta);
+    p.appendChild(body);
+    return p;
+  }
+  function renderSaved() {
+    if (!savedBox) return;
+    savedBox.innerHTML = '';
+    history.forEach(item => {
+      savedBox.appendChild(makeBubble('user', item.q));
+      if (item.a) savedBox.appendChild(makeBubble('bot', item.a));
+    });
+  }
+  function lock(on) {
+    if (!form) return;
+    form.classList.toggle('is-streaming', on);
+    syncComposer();
+  }
+  function send(text) {
+    if (!savedBox || !text) return;
+    savedBox.appendChild(makeBubble('user', text));
+    history.push({ q: text, a: '' });
+    persist();
+    const stream = document.createElement('div');
+    stream.className = 'bubble bubble--bot is-streaming';
+    stream.setAttribute('data-component', 'message-bubble');
+    stream.setAttribute('aria-live', 'polite');
+    const meta = document.createElement('span');
+    meta.className = 'bubble__meta';
+    meta.setAttribute('lang', 'en');
+    meta.textContent = 'The Researcher · GLM 5.3 Flash · ' + modeLabel();
+    const typing = document.createElement('span');
+    typing.className = 'typing';
+    typing.setAttribute('role', 'img');
+    typing.setAttribute('aria-label', t('Typing', 'מקלידה'));
+    typing.innerHTML = '<i></i><i></i><i></i>';
+    stream.appendChild(meta);
+    stream.appendChild(document.createTextNode(' '));
+    stream.appendChild(typing);
+    savedBox.appendChild(stream);
+    lock(true);
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => {
+      timer = null;
+      stream.remove();
+      const last = history[history.length - 1];
+      if (last) last.a = REPLY;
+      persist();
+      renderSaved();
+      lock(false);
+      if (ask) ask.focus();
+    }, 2200);
+  }
+  if (form) {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (form.classList.contains('is-streaming')) return;
+      const text = ask.value.trim();
+      if (!text) return;
+      ask.value = '';
+      send(text);
+    });
+  }
+  if (stopBtn) stopBtn.addEventListener('click', () => {
+    if (timer) { clearTimeout(timer); timer = null; }
+    const stream = savedBox ? savedBox.querySelector('.is-streaming') : null;
+    if (stream) stream.remove();
+    lock(false);
+  });
+  document.querySelectorAll('[data-prompt]').forEach(el => el.addEventListener('click', e => {
+    e.preventDefault();
+    const text = el.getAttribute('data-prompt');
+    if (!ask) return;
+    ask.value = text;
+    ask.focus();
+  }));
+  renderSaved();
+
+  /* Model picker: the top bar and the phone sheet stay in step */
+  document.querySelectorAll('[data-model-picker]').forEach(sel => sel.addEventListener('change', () => {
+    document.querySelectorAll('[data-model-picker]').forEach(other => { if (other !== sel) other.value = sel.value; });
+  }));
+
+  /* Sidebar: collapse to a rail, and a sheet on phones */
+  function railLabel() {
+    if (!railBtn) return;
+    const on = shell && shell.classList.contains('is-rail');
+    railBtn.setAttribute('aria-label', on ? t('Expand the sidebar', 'הרחב את הסרגל') : t('Collapse the sidebar', 'כיווץ את הסרגל'));
+  }
+  if (railBtn && shell) railBtn.addEventListener('click', () => {
+    shell.classList.toggle('is-rail');
+    railBtn.setAttribute('aria-expanded', String(!shell.classList.contains('is-rail')));
+    railLabel();
+  });
+  function openSheet() {
+    if (!sidebar || !menuBtn) return;
+    document.body.classList.add('sheet-open');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    if (scrim) scrim.hidden = false;
+    const first = sidebar.querySelector('a[href],button:not([disabled]),select');
+    if (first) first.focus();
+    document.addEventListener('keydown', sheetKeys);
+  }
+  function closeSheet() {
+    if (!sidebar || !menuBtn) return;
+    document.body.classList.remove('sheet-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    if (scrim) scrim.hidden = true;
+    document.removeEventListener('keydown', sheetKeys);
+    if (menuBtn.offsetParent !== null) menuBtn.focus();
+  }
+  function sheetKeys(e) {
+    if (e.key === 'Escape') { closeSheet(); return; }
+    if (e.key !== 'Tab' || !sidebar) return;
+    const f = sidebar.querySelectorAll('a[href],button:not([disabled]),select,input,textarea,[tabindex]:not([tabindex="-1"])');
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  if (menuBtn) menuBtn.addEventListener('click', () => {
+    document.body.classList.contains('sheet-open') ? closeSheet() : openSheet();
+  });
+  if (scrim) scrim.addEventListener('click', closeSheet);
+  matchMedia('(min-width: 761px)').addEventListener('change', e => { if (e.matches) closeSheet(); });
+
+  /* Reveal: fade in, and back out when scrolled away */
+  const reveals = document.querySelectorAll('.reveal');
+  if (still || !('IntersectionObserver' in window)) reveals.forEach(el => el.classList.add('is-in'));
+  else {
+    const io = new IntersectionObserver(entries => entries.forEach(en => en.target.classList.toggle('is-in', en.isIntersecting)), { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+  }
+
+  /* Depth: pointer and scroll parallax across the planes — painting least, foreground most */
+  const sceneImg = document.querySelector('.scene__img');
+  const sceneLight = document.querySelector('.scene__light');
+  const blinds = document.querySelector('.scene__blinds');
+  const word = document.querySelector('.scene__word');
+  const chip = document.querySelector('.source-chip');
+  if (!still) {
+    let tx = 0, ty = 0, sy = window.scrollY, raf = null;
+    const clamp = v => Math.max(-12, Math.min(12, v));
+    function draw() {
+      raf = null;
+      const sh = clamp(sy * 0.06);
+      if (sceneImg) sceneImg.style.translate = clamp(tx * 0.15) + 'px ' + clamp(ty * 0.15 - sh * 0.1) + 'px';
+      if (sceneLight) sceneLight.style.translate = clamp(tx * 0.5) + 'px ' + clamp(ty * 0.5 - sh * 0.4) + 'px';
+      if (word) word.style.translate = clamp(tx * 0.6) + 'px ' + clamp(ty * 0.6 - sh * 0.3) + 'px';
+      if (chip) chip.style.translate = clamp(tx * 1) + 'px ' + clamp(ty * 1 - sh * 0.6) + 'px';
+      if (blinds) blinds.style.translate = clamp(tx * 1) + 'px ' + clamp(ty * 1 - sh * 0.9) + 'px';
+    }
+    function schedule() { if (!raf) raf = requestAnimationFrame(draw); }
+    if (matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('pointermove', e => {
+        tx = (e.clientX / window.innerWidth - 0.5) * 24;
+        ty = (e.clientY / window.innerHeight - 0.5) * 18;
+        schedule();
+      }, { passive: true });
+    }
+    window.addEventListener('scroll', () => { sy = window.scrollY; schedule(); }, { passive: true });
+    schedule();
+  }
+
+  /* Magnetic buttons */
+  if (!still && matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.button').forEach(b => {
+      b.addEventListener('pointermove', e => {
+        const r = b.getBoundingClientRect();
+        b.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.18}px ${(e.clientY - r.top - r.height / 2) * 0.25}px`;
+      });
+      b.addEventListener('pointerleave', () => { b.style.translate = ''; });
+    });
+  }
+
+  /* ---- O-14 · The source card: it opens from a citation chip ---- */
+  const sourceDialog = document.querySelector('.source-dialog');
+  const sourcePanel = document.querySelector('.source-panel');
+  const sourceScrim = document.querySelector('[data-source-scrim]');
+  const sourceTitle = document.querySelector('[data-source-title]');
+  const sourceDomain = document.querySelector('[data-source-domain]');
+  const sourceQuote = document.querySelector('[data-source-quote]');
+  const sourceOpen = document.querySelector('#source-open');
+  const SOURCES = {
+    register: {
+      titleEn: 'The Prohibition Register · illustrative',
+      titleHe: 'רשומת היובש · להדגמה',
+      domain: 'prohibitionregister.example',
+      url: 'https://prohibitionregister.example/',
+      quoteEn: '"The bar vanished behind a revolving wall."',
+      quoteHe: '״הבר נעלם מאחורי קיר מסתובב.״'
+    },
+    chronicle: {
+      titleEn: 'Harbor City Chronicle · illustrative',
+      titleHe: 'עיתון נמל העיר · להדגמה',
+      domain: 'harbocitychronicle.example',
+      url: 'https://harbocitychronicle.example/',
+      quoteEn: '"One lever, and the evidence went down the drain."',
+      quoteHe: '״ידית אחת, והראיות נשטפו.״'
+    }
+  };
+  const DLG_STATES = ['loading', 'loaded', 'unavailable'];
+  const urlState = params.get('state');
+  const dlgState = DLG_STATES.indexOf(urlState) > -1 ? urlState : 'loaded';
+  let lastChip = null;
+  function renderSource(key) {
+    const s = SOURCES[key] || SOURCES.register;
+    const he = root.lang === 'he';
+    if (sourceTitle) {
+      sourceTitle.setAttribute('data-en', s.titleEn);
+      sourceTitle.setAttribute('data-he', s.titleHe);
+      sourceTitle.textContent = he ? s.titleHe : s.titleEn;
+    }
+    if (sourceDomain) sourceDomain.textContent = s.domain;
+    if (sourceQuote) {
+      sourceQuote.setAttribute('data-en', s.quoteEn);
+      sourceQuote.setAttribute('data-he', s.quoteHe);
+      sourceQuote.textContent = he ? s.quoteHe : s.quoteEn;
+    }
+    if (sourceOpen) sourceOpen.setAttribute('href', s.url);
+  }
+  function setDlgState(name) {
+    document.querySelectorAll('[data-dlg]').forEach(el => el.classList.toggle('is-current', el.dataset.dlg === name));
+  }
+  function openSource(key, chip) {
+    renderSource(key);
+    setDlgState(dlgState);
+    if (chip) lastChip = chip;
+    if (!sourceDialog) return;
+    sourceDialog.hidden = false;
+    if (sourceScrim) sourceScrim.hidden = false;
+    document.body.classList.add('source-open');
+    document.removeEventListener('keydown', sourceKeys);
+    document.addEventListener('keydown', sourceKeys);
+    if (sourcePanel) sourcePanel.focus();
+  }
+  function closeSource() {
+    if (!sourceDialog) return;
+    sourceDialog.hidden = true;
+    if (sourceScrim) sourceScrim.hidden = true;
+    document.body.classList.remove('source-open');
+    document.removeEventListener('keydown', sourceKeys);
+    if (lastChip && lastChip.focus) lastChip.focus();
+  }
+  function sourceKeys(e) {
+    if (e.key === 'Escape') { e.preventDefault(); closeSource(); return; }
+    if (e.key !== 'Tab' || !sourcePanel) return;
+    const f = Array.prototype.slice.call(sourcePanel.querySelectorAll('a[href],button:not([disabled])'));
+    if (!f.length) { e.preventDefault(); if (sourcePanel) sourcePanel.focus(); return; }
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    else if (f.indexOf(document.activeElement) < 0) { e.preventDefault(); first.focus(); }
+  }
+  document.querySelectorAll('[data-source]').forEach(chip => {
+    chip.addEventListener('click', () => openSource(chip.dataset.source, chip));
+  });
+  document.querySelectorAll('[data-close-source]').forEach(b => b.addEventListener('click', () => closeSource()));
+  if (sourceScrim) sourceScrim.addEventListener('click', () => closeSource());
+  openSource('register', document.querySelector('[data-source="register"]'));
+})();
+      </script>
+    </div>
+  </div>
+</div>
+    <!-- O-14 · Source card: a glass dialog over a dimmed chat thread -->
+    <div class="source-scrim" data-source-scrim hidden></div>
+    <div
+      class="source-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="source-title"
+      aria-describedby="source-quote-label"
+      data-component="dialog"
+      hidden
+    >
+      <div class="source-panel" tabindex="-1">
+        <aside class="source-chip" aria-hidden="true">
+          <span class="source-chip__v" data-he="מצטטת מקורות">cites sources</span>
+        </aside>
+        <p class="source-panel__kicker" data-he="מקור">Source</p>
+        <h1 class="source-title" id="source-title" data-source-title data-he="רשומת היובש · להדגמה">The Prohibition Register · illustrative</h1>
+        <p class="source-domain" dir="ltr" data-source-domain>prohibitionregister.example</p>
+
+        <!-- Loading: skeleton lines while the source is fetched -->
+        <div class="source-skeleton" data-dlg="loading" aria-hidden="true">
+          <span class="source-skeleton__line" style="width:66%"></span>
+          <span class="source-skeleton__line" style="width:40%"></span>
+          <span class="source-skeleton__line source-skeleton__line--quote" style="width:92%"></span>
+          <span class="source-skeleton__line source-skeleton__line--quote" style="width:74%"></span>
+        </div>
+
+        <!-- Loaded: the source behind the citation -->
+        <div data-dlg="loaded" class="is-current">
+          <p class="source-label" id="source-quote-label" data-he="שורה מצוטטת">Quoted line</p>
+          <blockquote class="source-quote" data-source-quote data-he="״הבר נעלם מאחורי קיר מסתובב.״">"The bar vanished behind a revolving wall."</blockquote>
+          <div class="source-actions">
+            <a class="button" id="source-open" href="https://prohibitionregister.example/" target="_blank" rel="noopener" data-he="פתיחת המקור">Open source</a>
+            <button class="button button--outline" type="button" data-close-source data-he="סגירה">Close</button>
+          </div>
+        </div>
+
+        <!-- Unavailable: the source cannot be reached -->
+        <div data-dlg="unavailable">
+          <p class="source-unavailable" data-he="אי אפשר להגיע למקור הזה כרגע.">This source can't be reached right now.</p>
+          <div class="source-actions">
+            <button class="button button--outline" type="button" data-close-source data-he="סגירה">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+</body>
+</html>

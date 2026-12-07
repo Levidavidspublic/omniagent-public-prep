@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "web/O-21-voice.html",
+  "entry": "web/O-21-voice.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-09T14:37:28.027Z",
+  "updatedAt": "2026-11-09T14:37:28.027Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

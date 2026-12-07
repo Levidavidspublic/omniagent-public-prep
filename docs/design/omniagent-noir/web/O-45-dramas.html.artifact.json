@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "web/O-45-dramas.html",
+  "entry": "web/O-45-dramas.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-09T14:37:28.049Z",
+  "updatedAt": "2026-11-09T14:37:28.049Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

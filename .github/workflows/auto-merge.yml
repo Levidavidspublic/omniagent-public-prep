@@ -1,0 +1,178 @@
+name: auto-merge
+
+# Amit (2026-12-04, chat): "auto-merge once all the checks are clean".
+# Arms GitHub auto-merge (squash, the only merge method this repo allows) on every open, ready,
+# same-repo PR into integration once CodeRabbit has finished on its head commit with success and
+# explicit approval for that same head. GitHub then merges it only when the ruleset's required checks
+# (ci, e2e-preview, secret-scan, config-guard, scope-guard) are green. Never master: promotion
+# stays the promotion flow in AGENTS.md. No check, ruleset or branch protection is changed here.
+# Not armed: drafts, forks, Dependabot, titles with "REVIEW ONLY" / "DO NOT MERGE", labels
+# blocked:*, do-not-merge, review-only. Such a label or title added later turns auto-merge off.
+# A new push turns auto-merge off until CodeRabbit has finished on the new head.
+# Token: FACTORY_BATCH_TOKEN (a Division6066 user token) when that secret exists, so the merge
+# push starts the push workflows and "advance" can update a behind branch (the ruleset requires
+# up-to-date branches) with CI. Without it, github.token arms auto-merge and behind branches wait
+# for a person to click "Update branch". Plain pull_request / check_run / push events only.
+
+on:
+  pull_request:
+    branches: [integration]
+    types: [opened, reopened, ready_for_review, synchronize, edited, labeled, unlabeled]
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+  check_run:
+    types: [completed]
+  push:
+    branches: [integration]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: auto-merge-${{ github.event.pull_request.number || github.event.check_run.pull_requests[0].number || github.ref }}
+  cancel-in-progress: false
+
+env:
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  disarm:
+    name: disarm on new push
+    if: github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: write, pull-requests: write }
+    steps:
+      - name: Turn auto-merge off until CodeRabbit finishes on the new head
+        env:
+          GH_TOKEN: ${{ secrets.FACTORY_BATCH_TOKEN || github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -o pipefail
+          armed=$(gh pr view "$PR" --json autoMergeRequest --jq '.autoMergeRequest != null')
+          if [ "$armed" = true ]; then
+            gh pr merge "$PR" --disable-auto
+            echo "Auto-merge turned off on #$PR: new commit pushed." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Auto-merge is off. Nothing to do."
+          fi
+
+  arm:
+    name: arm auto-merge
+    if: >-
+      (github.event_name == 'pull_request' && github.event.action != 'synchronize' && github.actor != 'dependabot[bot]') ||
+      (github.event_name == 'pull_request_review' && github.event.pull_request.base.ref == 'integration') ||
+      (github.event_name == 'check_run' && github.event.check_run.app.slug == 'coderabbitai' && github.event.check_run.pull_requests[0] != null)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: write, pull-requests: write, checks: read }
+    steps:
+      - name: Check the PR and CodeRabbit, then arm (or disarm)
+        env:
+          GH_TOKEN: ${{ secrets.FACTORY_BATCH_TOKEN || github.token }}
+          PR: ${{ github.event.pull_request.number || github.event.check_run.pull_requests[0].number }}
+        run: |
+          set -o pipefail
+          current_review() {
+            local reviews
+            reviews=$(gh api --paginate --slurp "repos/$GH_REPO/pulls/$PR/reviews?per_page=100")
+            jq -r --arg h "$head" '
+              [.[][] | select(.user.login == "coderabbitai[bot]" and .commit_id == $h) |
+                select(.state == "APPROVED" or .state == "CHANGES_REQUESTED" or .state == "DISMISSED")] |
+              last | .state // "none"
+            ' <<<"$reviews"
+          }
+          info=$(gh pr view "$PR" --json state,isDraft,isCrossRepository,title,labels,baseRefName,headRefOid,autoMergeRequest,author)
+          head=$(jq -r .headRefOid <<<"$info")
+          armed=$(jq -r '.autoMergeRequest != null' <<<"$info")
+          why=""
+          [ "$(jq -r .state <<<"$info")" = OPEN ] || why="not open"
+          [ "$(jq -r .baseRefName <<<"$info")" = integration ] || why="base is not integration"
+          [ "$(jq -r .isDraft <<<"$info")" = false ] || why="draft"
+          [ "$(jq -r .isCrossRepository <<<"$info")" = false ] || why="head is a fork"
+          [ "$(jq -r .author.login <<<"$info")" != "dependabot[bot]" ] && [ "$(jq -r .author.login <<<"$info")" != "app/dependabot" ] || why="Dependabot PR"
+          jq -e '.title | test("REVIEW ONLY|DO NOT MERGE"; "i") | not' <<<"$info" >/dev/null || why="title says do not merge"
+          jq -e '[.labels[].name | ascii_downcase | select(startswith("blocked") or . == "do-not-merge" or . == "review-only")] | length == 0' <<<"$info" >/dev/null || why="blocking label"
+          if [ -z "$why" ]; then
+            cr=$(gh api "repos/$GH_REPO/commits/$head/check-runs?check_name=CodeRabbit&per_page=100" \
+              --jq '[.check_runs[] | select(.app.slug == "coderabbitai")] | max_by(.id) | if . == null then "missing" else "\(.status)/\(.conclusion)" end')
+            case "$cr" in
+              completed/success|completed/neutral) ;;
+              missing|queued/*|in_progress/*|pending/*|waiting/*|requested/*) why="waiting for CodeRabbit on ${head:0:7} ($cr)" ;;
+              *) why="CodeRabbit did not pass on ${head:0:7} ($cr)" ;;
+            esac
+          fi
+          if [ -z "$why" ]; then
+            state=$(current_review)
+            [ "$state" = APPROVED ] || why="missing current-head CodeRabbit approval ($state)"
+          fi
+          if [ -z "$why" ]; then
+            query='query($owner:String!, $name:String!, $number:Int!, $endCursor:String) {
+              repository(owner:$owner, name:$name) {
+                pullRequest(number:$number) {
+                  headRefOid
+                  reviewThreads(first:100, after:$endCursor) {
+                    nodes { isResolved comments(first:1) { nodes { author { login } } } }
+                    pageInfo { hasNextPage endCursor }
+                  }
+                }
+              }
+            }'
+            if ! pages=$(gh api graphql --paginate --slurp -f query="$query" \
+              -f owner="${GITHUB_REPOSITORY%/*}" -f name="${GITHUB_REPOSITORY#*/}" -F number="$PR"); then
+              why="could not read CodeRabbit threads"
+            elif ! jq -e --arg head "$head" '
+              length > 0 and all(.[];
+                .errors == null and (.data.repository.pullRequest |
+                  .headRefOid == $head and (.reviewThreads.nodes | type == "array") and
+                  all(.reviewThreads.nodes[];
+                    .isResolved == true or (.isResolved == false and
+                      (.comments.nodes[0].author.login |
+                        type == "string" and . != "coderabbitai" and . != "coderabbitai[bot]"))))) and
+              (last.data.repository.pullRequest.reviewThreads.pageInfo.hasNextPage == false)
+            ' <<<"$pages" >/dev/null; then
+              why="open CodeRabbit findings, changed head, or incomplete thread data"
+            fi
+          fi
+          if [ -n "$why" ]; then
+            echo "Not armed: $why." | tee -a "$GITHUB_STEP_SUMMARY"
+            if [ "$armed" = true ]; then gh pr merge "$PR" --disable-auto; echo "Auto-merge turned off." | tee -a "$GITHUB_STEP_SUMMARY"; fi
+            exit 0
+          fi
+          current=$(gh pr view "$PR" --json headRefOid --jq .headRefOid)
+          [ "$current" = "$head" ] || { echo "::error::PR head changed before arming auto-merge."; exit 1; }
+          if [ "$(current_review)" != APPROVED ]; then
+            if [ "$armed" = true ]; then gh pr merge "$PR" --disable-auto; fi
+            echo "::error::CodeRabbit approval changed before arming auto-merge."
+            exit 1
+          fi
+          gh pr merge "$PR" --squash --auto --match-head-commit "$head"
+          if [ "$(current_review)" != APPROVED ]; then
+            current=$(gh pr view "$PR" --json headRefOid,autoMergeRequest)
+            if jq -e --arg head "$head" '.headRefOid == $head and .autoMergeRequest != null' <<<"$current" >/dev/null; then
+              gh pr merge "$PR" --disable-auto
+            fi
+            echo "::error::CodeRabbit approval changed while arming auto-merge."
+            exit 1
+          fi
+          echo "Auto-merge armed on #$PR (${head:0:7}); GitHub merges it when the required checks are green." | tee -a "$GITHUB_STEP_SUMMARY"
+
+  advance:
+    name: update the oldest behind armed PR
+    needs: arm
+    if: >-
+      always() && (github.event_name == 'push' || needs.arm.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: read }
+    steps:
+      - name: Update branch (user token only, so CI runs on the new head)
+        env:
+          USER_TOKEN: ${{ secrets.FACTORY_BATCH_TOKEN }}
+        run: |
+          if [ -z "$USER_TOKEN" ]; then echo "No FACTORY_BATCH_TOKEN: behind PRs wait for Update branch." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          export GH_TOKEN="$USER_TOKEN"
+          n=$(gh pr list --base integration --state open --limit 100 --json number,isDraft,autoMergeRequest,mergeStateStatus \
+            --jq '[.[] | select(.isDraft | not) | select(.autoMergeRequest != null) | select(.mergeStateStatus == "BEHIND")] | sort_by(.number) | first | .number // empty')
+          if [ -z "$n" ]; then echo "No armed PR is behind integration."; exit 0; fi
+          gh pr update-branch "$n" && echo "Updated #$n with integration." | tee -a "$GITHUB_STEP_SUMMARY"

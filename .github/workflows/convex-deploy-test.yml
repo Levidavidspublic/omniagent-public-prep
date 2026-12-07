@@ -1,0 +1,26 @@
+# The InsForge backend plan freezes the legacy Convex tree, including deployments.
+# Keep the existing workflow and check names for status consumers.
+name: convex-deploy-test
+
+on:
+  push:
+    branches: [integration]
+    paths:
+      - "packages/backend/convex/**"
+  pull_request_target:
+    branches: [integration]
+    paths:
+      - "packages/backend/convex/**"
+
+permissions: {}
+
+jobs:
+  deploy:
+    name: Convex deploy (test first-duck-63)
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Report the frozen backend change
+        run: |
+          echo "::error::The legacy Convex backend is frozen. Remove the backend change or obtain an approved cutover decision. See docs/backlog/INSFORGE-BACKEND-PLAN.md."
+          exit 1

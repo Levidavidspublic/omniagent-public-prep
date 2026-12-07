@@ -1,0 +1,10 @@
+/* Motion is an entrance, never a metronome: every timeline settles after one run. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

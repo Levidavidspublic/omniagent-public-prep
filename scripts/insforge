@@ -1,0 +1,9 @@
+#!/bin/sh
+# Local stand-in for the InsForge CLI migration command.
+# Usage: insforge migrations apply
+set -eu
+if [ "${1:-}" = "migrations" ] && [ "${2:-}" = "apply" ]; then
+  exec node "$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)/apply-insforge-migrations.mjs"
+fi
+echo "usage: insforge migrations apply" >&2
+exit 1

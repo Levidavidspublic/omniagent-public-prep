@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "mobile/O-08-waiting.html",
+  "entry": "mobile/O-08-waiting.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-09T14:37:28.014Z",
+  "updatedAt": "2026-11-09T14:37:28.014Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

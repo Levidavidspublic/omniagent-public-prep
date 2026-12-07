@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "web/O-30-api.html",
+  "entry": "web/O-30-api.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-09T14:37:28.038Z",
+  "updatedAt": "2026-11-09T14:37:28.038Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}
